@@ -209478,7 +209478,7 @@ class SchemaEvaluator {
 const EMBEDDING_MODEL = 'Xenova/all-MiniLM-L6-v2';
 let cachedEmbedder = null;
 async function loadDefaultEmbedder() {
-    const mod = await __nccwpck_require__.e(/* import() */ 155).then(__nccwpck_require__.bind(__nccwpck_require__, 30155));
+    const mod = await __nccwpck_require__.e(/* import() */ 327).then(__nccwpck_require__.bind(__nccwpck_require__, 48327));
     mod.env.allowLocalModels = false;
     const pipe = await mod.pipeline('feature-extraction', EMBEDDING_MODEL);
     return (text, options) => pipe(text, options);
