@@ -1,6 +1,6 @@
 import { createRequire as __WEBPACK_EXTERNAL_createRequire } from "module";
-export const id = 155;
-export const ids = [155];
+export const id = 281;
+export const ids = [281];
 export const modules = {
 
 /***/ 77456:
@@ -610,7 +610,7 @@ const backend_1 = __webpack_require__(55278);
 
 /***/ }),
 
-/***/ 11296:
+/***/ 28823:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -750,17 +750,17 @@ class Comparator {
 
 module.exports = Comparator
 
-const parseOptions = __webpack_require__(7083)
-const { safeRe: re, t } = __webpack_require__(65302)
-const cmp = __webpack_require__(53279)
-const debug = __webpack_require__(6600)
-const SemVer = __webpack_require__(94628)
-const Range = __webpack_require__(3991)
+const parseOptions = __webpack_require__(704)
+const { safeRe: re, t } = __webpack_require__(98843)
+const cmp = __webpack_require__(77002)
+const debug = __webpack_require__(71363)
+const SemVer = __webpack_require__(29375)
+const Range = __webpack_require__(38002)
 
 
 /***/ }),
 
-/***/ 3991:
+/***/ 38002:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -884,7 +884,7 @@ class Range {
     debug('hyphen replace', range)
 
     // `> 1.2.3 < 1.2.5` => `>1.2.3 <1.2.5`
-    range = range.replace(re[t.COMPARATORTRIM], comparatorTrimReplace)
+    range = trimComparatorWhitespace(range)
     debug('comparator trim', range)
 
     // `~ 1.2.3` => `~1.2.3`
@@ -982,22 +982,22 @@ class Range {
 
 module.exports = Range
 
-const LRU = __webpack_require__(78026)
+const LRU = __webpack_require__(65107)
 const cache = new LRU()
 
-const parseOptions = __webpack_require__(7083)
-const Comparator = __webpack_require__(11296)
-const debug = __webpack_require__(6600)
-const SemVer = __webpack_require__(94628)
+const parseOptions = __webpack_require__(704)
+const Comparator = __webpack_require__(28823)
+const debug = __webpack_require__(71363)
+const SemVer = __webpack_require__(29375)
+const trimComparatorWhitespace = __webpack_require__(33773)
 const {
   safeRe: re,
   src,
   t,
-  comparatorTrimReplace,
   tildeTrimReplace,
   caretTrimReplace,
-} = __webpack_require__(65302)
-const { FLAG_INCLUDE_PRERELEASE, FLAG_LOOSE } = __webpack_require__(98842)
+} = __webpack_require__(98843)
+const { FLAG_INCLUDE_PRERELEASE, FLAG_LOOSE } = __webpack_require__(14753)
 
 // unbounded global build-metadata stripper used by parseRange
 const BUILDSTRIPRE = new RegExp(src[t.BUILD], 'g')
@@ -1344,17 +1344,17 @@ const testSet = (set, version, options) => {
 
 /***/ }),
 
-/***/ 94628:
+/***/ 29375:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const debug = __webpack_require__(6600)
-const { MAX_LENGTH, MAX_SAFE_INTEGER } = __webpack_require__(98842)
-const { safeRe: re, t } = __webpack_require__(65302)
+const debug = __webpack_require__(71363)
+const { MAX_LENGTH, MAX_SAFE_INTEGER } = __webpack_require__(14753)
+const { safeRe: re, t } = __webpack_require__(98843)
 
-const parseOptions = __webpack_require__(7083)
-const { compareIdentifiers } = __webpack_require__(75859)
+const parseOptions = __webpack_require__(704)
+const { compareIdentifiers } = __webpack_require__(19408)
 
 const isPrereleaseIdentifier = (prerelease, identifier) => {
   const identifiers = identifier.split('.')
@@ -1701,12 +1701,12 @@ module.exports = SemVer
 
 /***/ }),
 
-/***/ 77270:
+/***/ 23371:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const parse = __webpack_require__(60368)
+const parse = __webpack_require__(55861)
 const clean = (version, options) => {
   const s = parse(version.trim().replace(/^[=v]+/, ''), options)
   return s ? s.version : null
@@ -1716,17 +1716,17 @@ module.exports = clean
 
 /***/ }),
 
-/***/ 53279:
+/***/ 77002:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const eq = __webpack_require__(87265)
-const neq = __webpack_require__(83551)
-const gt = __webpack_require__(33292)
-const gte = __webpack_require__(28953)
-const lt = __webpack_require__(79651)
-const lte = __webpack_require__(86016)
+const eq = __webpack_require__(37270)
+const neq = __webpack_require__(87594)
+const gt = __webpack_require__(61211)
+const gte = __webpack_require__(96456)
+const lt = __webpack_require__(90260)
+const lte = __webpack_require__(78385)
 
 const cmp = (a, op, b, loose) => {
   switch (op) {
@@ -1777,14 +1777,14 @@ module.exports = cmp
 
 /***/ }),
 
-/***/ 64234:
+/***/ 7733:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
-const parse = __webpack_require__(60368)
-const { safeRe: re, t } = __webpack_require__(65302)
+const SemVer = __webpack_require__(29375)
+const parse = __webpack_require__(55861)
+const { safeRe: re, t } = __webpack_require__(98843)
 
 const coerce = (version, options) => {
   if (version instanceof SemVer) {
@@ -1846,12 +1846,12 @@ module.exports = coerce
 
 /***/ }),
 
-/***/ 18653:
+/***/ 66180:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
+const SemVer = __webpack_require__(29375)
 const compareBuild = (a, b, loose) => {
   const versionA = new SemVer(a, loose)
   const versionB = new SemVer(b, loose)
@@ -1862,24 +1862,24 @@ module.exports = compareBuild
 
 /***/ }),
 
-/***/ 54723:
+/***/ 69126:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compare = __webpack_require__(52912)
+const compare = __webpack_require__(26361)
 const compareLoose = (a, b) => compare(a, b, true)
 module.exports = compareLoose
 
 
 /***/ }),
 
-/***/ 52912:
+/***/ 26361:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
+const SemVer = __webpack_require__(29375)
 const compare = (a, b, loose) =>
   new SemVer(a, loose).compare(new SemVer(b, loose))
 
@@ -1888,12 +1888,12 @@ module.exports = compare
 
 /***/ }),
 
-/***/ 67848:
+/***/ 68035:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const parse = __webpack_require__(60368)
+const parse = __webpack_require__(55861)
 
 const diff = (version1, version2) => {
   const v1 = parse(version1, null, true)
@@ -1955,48 +1955,48 @@ module.exports = diff
 
 /***/ }),
 
-/***/ 87265:
+/***/ 37270:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compare = __webpack_require__(52912)
+const compare = __webpack_require__(26361)
 const eq = (a, b, loose) => compare(a, b, loose) === 0
 module.exports = eq
 
 
 /***/ }),
 
-/***/ 33292:
+/***/ 61211:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compare = __webpack_require__(52912)
+const compare = __webpack_require__(26361)
 const gt = (a, b, loose) => compare(a, b, loose) > 0
 module.exports = gt
 
 
 /***/ }),
 
-/***/ 28953:
+/***/ 96456:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compare = __webpack_require__(52912)
+const compare = __webpack_require__(26361)
 const gte = (a, b, loose) => compare(a, b, loose) >= 0
 module.exports = gte
 
 
 /***/ }),
 
-/***/ 34719:
+/***/ 56950:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
+const SemVer = __webpack_require__(29375)
 
 const inc = (version, release, options, identifier, identifierBase) => {
   if (typeof (options) === 'string') {
@@ -2019,72 +2019,72 @@ module.exports = inc
 
 /***/ }),
 
-/***/ 79651:
+/***/ 90260:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compare = __webpack_require__(52912)
+const compare = __webpack_require__(26361)
 const lt = (a, b, loose) => compare(a, b, loose) < 0
 module.exports = lt
 
 
 /***/ }),
 
-/***/ 86016:
+/***/ 78385:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compare = __webpack_require__(52912)
+const compare = __webpack_require__(26361)
 const lte = (a, b, loose) => compare(a, b, loose) <= 0
 module.exports = lte
 
 
 /***/ }),
 
-/***/ 45626:
+/***/ 10523:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
+const SemVer = __webpack_require__(29375)
 const major = (a, loose) => new SemVer(a, loose).major
 module.exports = major
 
 
 /***/ }),
 
-/***/ 47006:
+/***/ 60527:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
+const SemVer = __webpack_require__(29375)
 const minor = (a, loose) => new SemVer(a, loose).minor
 module.exports = minor
 
 
 /***/ }),
 
-/***/ 83551:
+/***/ 87594:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compare = __webpack_require__(52912)
+const compare = __webpack_require__(26361)
 const neq = (a, b, loose) => compare(a, b, loose) !== 0
 module.exports = neq
 
 
 /***/ }),
 
-/***/ 60368:
+/***/ 55861:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
+const SemVer = __webpack_require__(29375)
 const parse = (version, options, throwErrors = false) => {
   if (version instanceof SemVer) {
     return version
@@ -2104,24 +2104,24 @@ module.exports = parse
 
 /***/ }),
 
-/***/ 66461:
+/***/ 20824:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
+const SemVer = __webpack_require__(29375)
 const patch = (a, loose) => new SemVer(a, loose).patch
 module.exports = patch
 
 
 /***/ }),
 
-/***/ 38913:
+/***/ 93550:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const parse = __webpack_require__(60368)
+const parse = __webpack_require__(55861)
 const prerelease = (version, options) => {
   const parsed = parse(version, options)
   return (parsed && parsed.prerelease.length) ? parsed.prerelease : null
@@ -2131,36 +2131,36 @@ module.exports = prerelease
 
 /***/ }),
 
-/***/ 21442:
+/***/ 42889:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compare = __webpack_require__(52912)
+const compare = __webpack_require__(26361)
 const rcompare = (a, b, loose) => compare(b, a, loose)
 module.exports = rcompare
 
 
 /***/ }),
 
-/***/ 54005:
+/***/ 60244:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compareBuild = __webpack_require__(18653)
+const compareBuild = __webpack_require__(66180)
 const rsort = (list, loose) => list.sort((a, b) => compareBuild(b, a, loose))
 module.exports = rsort
 
 
 /***/ }),
 
-/***/ 48854:
+/***/ 27215:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const Range = __webpack_require__(3991)
+const Range = __webpack_require__(38002)
 const satisfies = (version, range, options) => {
   try {
     range = new Range(range, options)
@@ -2174,26 +2174,26 @@ module.exports = satisfies
 
 /***/ }),
 
-/***/ 67431:
+/***/ 41380:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const compareBuild = __webpack_require__(18653)
+const compareBuild = __webpack_require__(66180)
 const sort = (list, loose) => list.sort((a, b) => compareBuild(a, b, loose))
 module.exports = sort
 
 
 /***/ }),
 
-/***/ 79569:
+/***/ 44894:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const parse = __webpack_require__(60368)
-const constants = __webpack_require__(98842)
-const SemVer = __webpack_require__(94628)
+const parse = __webpack_require__(55861)
+const constants = __webpack_require__(14753)
+const SemVer = __webpack_require__(29375)
 
 const truncate = (version, truncation, options) => {
   if (!constants.RELEASE_TYPES.includes(truncation)) {
@@ -2241,12 +2241,12 @@ module.exports = truncate
 
 /***/ }),
 
-/***/ 80009:
+/***/ 16496:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const parse = __webpack_require__(60368)
+const parse = __webpack_require__(55861)
 const valid = (version, options) => {
   const v = parse(version, options)
   return v ? v.version : null
@@ -2256,54 +2256,54 @@ module.exports = valid
 
 /***/ }),
 
-/***/ 21621:
+/***/ 96388:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
 // just pre-load all the stuff that index.js lazily exports
-const internalRe = __webpack_require__(65302)
-const constants = __webpack_require__(98842)
-const SemVer = __webpack_require__(94628)
-const identifiers = __webpack_require__(75859)
-const parse = __webpack_require__(60368)
-const valid = __webpack_require__(80009)
-const clean = __webpack_require__(77270)
-const inc = __webpack_require__(34719)
-const diff = __webpack_require__(67848)
-const major = __webpack_require__(45626)
-const minor = __webpack_require__(47006)
-const patch = __webpack_require__(66461)
-const prerelease = __webpack_require__(38913)
-const compare = __webpack_require__(52912)
-const rcompare = __webpack_require__(21442)
-const compareLoose = __webpack_require__(54723)
-const compareBuild = __webpack_require__(18653)
-const sort = __webpack_require__(67431)
-const rsort = __webpack_require__(54005)
-const gt = __webpack_require__(33292)
-const lt = __webpack_require__(79651)
-const eq = __webpack_require__(87265)
-const neq = __webpack_require__(83551)
-const gte = __webpack_require__(28953)
-const lte = __webpack_require__(86016)
-const cmp = __webpack_require__(53279)
-const coerce = __webpack_require__(64234)
-const truncate = __webpack_require__(79569)
-const Comparator = __webpack_require__(11296)
-const Range = __webpack_require__(3991)
-const satisfies = __webpack_require__(48854)
-const toComparators = __webpack_require__(32271)
-const maxSatisfying = __webpack_require__(13692)
-const minSatisfying = __webpack_require__(37054)
-const minVersion = __webpack_require__(39325)
-const validRange = __webpack_require__(86466)
-const outside = __webpack_require__(36419)
-const gtr = __webpack_require__(92291)
-const ltr = __webpack_require__(39982)
-const intersects = __webpack_require__(68604)
-const simplifyRange = __webpack_require__(47069)
-const subset = __webpack_require__(18760)
+const internalRe = __webpack_require__(98843)
+const constants = __webpack_require__(14753)
+const SemVer = __webpack_require__(29375)
+const identifiers = __webpack_require__(19408)
+const parse = __webpack_require__(55861)
+const valid = __webpack_require__(16496)
+const clean = __webpack_require__(23371)
+const inc = __webpack_require__(56950)
+const diff = __webpack_require__(68035)
+const major = __webpack_require__(10523)
+const minor = __webpack_require__(60527)
+const patch = __webpack_require__(20824)
+const prerelease = __webpack_require__(93550)
+const compare = __webpack_require__(26361)
+const rcompare = __webpack_require__(42889)
+const compareLoose = __webpack_require__(69126)
+const compareBuild = __webpack_require__(66180)
+const sort = __webpack_require__(41380)
+const rsort = __webpack_require__(60244)
+const gt = __webpack_require__(61211)
+const lt = __webpack_require__(90260)
+const eq = __webpack_require__(37270)
+const neq = __webpack_require__(87594)
+const gte = __webpack_require__(96456)
+const lte = __webpack_require__(78385)
+const cmp = __webpack_require__(77002)
+const coerce = __webpack_require__(7733)
+const truncate = __webpack_require__(44894)
+const Comparator = __webpack_require__(28823)
+const Range = __webpack_require__(38002)
+const satisfies = __webpack_require__(27215)
+const toComparators = __webpack_require__(50266)
+const maxSatisfying = __webpack_require__(27389)
+const minSatisfying = __webpack_require__(66079)
+const minVersion = __webpack_require__(78286)
+const validRange = __webpack_require__(23637)
+const outside = __webpack_require__(94572)
+const gtr = __webpack_require__(34960)
+const ltr = __webpack_require__(20137)
+const intersects = __webpack_require__(49013)
+const simplifyRange = __webpack_require__(10968)
+const subset = __webpack_require__(65773)
 module.exports = {
   parse,
   valid,
@@ -2356,7 +2356,7 @@ module.exports = {
 
 /***/ }),
 
-/***/ 98842:
+/***/ 14753:
 /***/ ((module) => {
 
 
@@ -2376,6 +2376,35 @@ const MAX_SAFE_COMPONENT_LENGTH = 16
 // the shortest version with a build 0.0.0+BUILD.
 const MAX_SAFE_BUILD_LENGTH = MAX_LENGTH - 6
 
+// ECMAScript whitespace and line terminators matched by \s.
+const WHITESPACE_CHARACTERS = [
+  '\t',
+  '\n',
+  '\v',
+  '\f',
+  '\r',
+  ' ',
+  '\u00a0',
+  '\u1680',
+  '\u2000',
+  '\u2001',
+  '\u2002',
+  '\u2003',
+  '\u2004',
+  '\u2005',
+  '\u2006',
+  '\u2007',
+  '\u2008',
+  '\u2009',
+  '\u200a',
+  '\u2028',
+  '\u2029',
+  '\u202f',
+  '\u205f',
+  '\u3000',
+  '\ufeff',
+]
+
 const RELEASE_TYPES = [
   'major',
   'premajor',
@@ -2391,6 +2420,7 @@ module.exports = {
   MAX_SAFE_COMPONENT_LENGTH,
   MAX_SAFE_BUILD_LENGTH,
   MAX_SAFE_INTEGER,
+  WHITESPACE_CHARACTERS,
   RELEASE_TYPES,
   SEMVER_SPEC_VERSION,
   FLAG_INCLUDE_PRERELEASE: 0b001,
@@ -2400,7 +2430,7 @@ module.exports = {
 
 /***/ }),
 
-/***/ 6600:
+/***/ 71363:
 /***/ ((module) => {
 
 
@@ -2418,7 +2448,7 @@ module.exports = debug
 
 /***/ }),
 
-/***/ 75859:
+/***/ 19408:
 /***/ ((module) => {
 
 
@@ -2454,7 +2484,7 @@ module.exports = {
 
 /***/ }),
 
-/***/ 78026:
+/***/ 65107:
 /***/ ((module) => {
 
 
@@ -2503,7 +2533,7 @@ module.exports = LRUCache
 
 /***/ }),
 
-/***/ 7083:
+/***/ 704:
 /***/ ((module) => {
 
 
@@ -2527,7 +2557,7 @@ module.exports = parseOptions
 
 /***/ }),
 
-/***/ 65302:
+/***/ 98843:
 /***/ ((module, exports, __webpack_require__) => {
 
 
@@ -2536,8 +2566,8 @@ const {
   MAX_SAFE_COMPONENT_LENGTH,
   MAX_SAFE_BUILD_LENGTH,
   MAX_LENGTH,
-} = __webpack_require__(98842)
-const debug = __webpack_require__(6600)
+} = __webpack_require__(14753)
+const debug = __webpack_require__(71363)
 exports = module.exports = {}
 
 // The actual regexps go on exports.re
@@ -2757,25 +2787,470 @@ createToken('GTE0PRE', '^\\s*>=\\s*0\\.0\\.0-0\\s*$')
 
 /***/ }),
 
-/***/ 92291:
+/***/ 33773:
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+// @ts-check
+
+
+// Reproduce safeRe[COMPARATORTRIM] replacement boundaries, not version
+// validation. Each end-index finder returns an exclusive end, or its start
+// on no match.
+// Positions count from zero. An end of 3 means characters 0, 1, and 2 were read;
+// range.slice(start, end) gives the matched text, not a converted number.
+const {
+  MAX_LENGTH,
+  MAX_SAFE_BUILD_LENGTH,
+  WHITESPACE_CHARACTERS,
+} = __webpack_require__(14753)
+
+/**
+ * Remembers the last two rows of digits so their characters need not be reread.
+ * Positions start at -1 until a row has been found.
+ *
+ * @typedef {object} DigitRunCache
+ * @property {number} start The first character of the most recently found row.
+ * @property {number} end The position after that row's last character.
+ * @property {number} previousStart The first character of the previous row.
+ * @property {number} previousEnd The position after the previous row.
+ */
+
+// One entry per UTF-16 code unit keeps membership checks constant-time.
+const whitespace = new Uint8Array(0x10000)
+for (const char of WHITESPACE_CHARACTERS) {
+  whitespace[char.charCodeAt(0)] = 1
+}
+
+/**
+ * Checks whether a character is whitespace, like a space, tab, or newline.
+ * Looking past the end of the string returns false.
+ *
+ * @param {string|undefined} char One character, or undefined past the string's end.
+ * @returns {boolean} Whether the character is whitespace.
+ * @example isWhitespace(' ') // true
+ * @example isWhitespace('1') // false
+ */
+const isWhitespace = char =>
+  char !== undefined && whitespace[char.charCodeAt(0)] === 1
+
+/**
+ * Checks for v, =, or whitespace before the version number.
+ * These are historical version prefixes, not range operators:
+ * < and > are handled separately, as are tilde and caret ranges.
+ *
+ * @param {string|undefined} char One character to check.
+ * @returns {boolean} Whether the character can belong to a version prefix.
+ * @example isVersionPrefix('=') // true
+ * @example isVersionPrefix('>') // false
+ */
+const isVersionPrefix = char =>
+  char === 'v' ||
+  char === '=' ||
+  isWhitespace(char)
+
+/**
+ * Checks whether a character is one of the digits 0 through 9.
+ *
+ * @param {string|undefined} char One character to check.
+ * @returns {boolean} Whether the character is an ASCII digit.
+ * @example isDigit('7') // true
+ * @example isDigit('.') // false
+ */
+const isDigit = char => char !== undefined && char >= '0' && char <= '9'
+
+/**
+ * Checks whether a character is an English letter, uppercase or lowercase.
+ *
+ * @param {string|undefined} char One character to check.
+ * @returns {boolean} Whether the character is an ASCII letter.
+ * @example isLetter('b') // true
+ * @example isLetter('7') // false
+ */
+const isLetter = char =>
+  char !== undefined && (
+    (char >= 'a' && char <= 'z') ||
+    (char >= 'A' && char <= 'Z')
+  )
+
+/**
+ * Checks for a letter, digit, or hyphen: the characters allowed inside
+ * prerelease and build names such as beta-1.
+ *
+ * @param {string|undefined} char One character to check.
+ * @returns {boolean} Whether the character can be part of an identifier.
+ * @example isIdentifierCharacter('-') // true
+ * @example isIdentifierCharacter('.') // false; dots separate identifiers
+ */
+const isIdentifierCharacter = char => isDigit(char) || isLetter(char) || char === '-'
+
+/**
+ * Checks whether a version component can begin here: with a digit or
+ * a wildcard such as x, X, or *.
+ *
+ * @param {string|undefined} char One character to check.
+ * @returns {boolean} Whether a number or wildcard can start with this character.
+ * @example isVersionStart('x') // true
+ * @example isVersionStart('v') // false; v belongs to the prefix
+ */
+const isVersionStart = char =>
+  isDigit(char) ||
+  char === 'x' ||
+  char === 'X' ||
+  char === '*'
+
+/**
+ * Finds the end of a row of digits, but returns no more than limit digits.
+ * Remembers the last two rows so looking at them again does not reread them.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position of the first character to check.
+ * @param {number} limit The most digit characters the returned match can include.
+ * @param {DigitRunCache} digitRuns Shared cache of digit-run positions, updated in place.
+ * @returns {number} The position after the matched digits, or start if none match.
+ * @example findDigitsEndIndex('123abc', 0, 10, digitRuns) // 3, pointing at a
+ * @example findDigitsEndIndex('123abc', 0, 2, digitRuns) // 2, pointing at the unread 3
+ */
+const findDigitsEndIndex = (range, start, limit, digitRuns) => {
+  if (!isDigit(range[start])) {
+    return start
+  }
+  if (start >= digitRuns.start && start < digitRuns.end) {
+    return Math.min(start + limit, digitRuns.end)
+  }
+  if (start >= digitRuns.previousStart && start < digitRuns.previousEnd) {
+    return Math.min(start + limit, digitRuns.previousEnd)
+  }
+  let end = start + 1
+  while (isDigit(range[end])) {
+    end++
+  }
+  // A failed full version can rewind from its second run to its first.
+  digitRuns.previousStart = digitRuns.start
+  digitRuns.previousEnd = digitRuns.end
+  digitRuns.start = start
+  digitRuns.end = end
+  return Math.min(start + limit, end)
+}
+
+/**
+ * Reads a number using the old regex's length and leading-zero rules.
+ * Strict mode reads just the first zero in 012; loose mode can read all three.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position where the number should begin.
+ * @param {boolean} loose Whether to allow leading zeros.
+ * @param {DigitRunCache} digitRuns Shared digit-run cache, updated as needed.
+ * @returns {number} The position after the matched digits, not their numeric value.
+ * @example findVersionNumberEndIndex('012', 0, false, digitRuns) // 1
+ * @example findVersionNumberEndIndex('012', 0, true, digitRuns) // 3
+ */
+const findVersionNumberEndIndex = (range, start, loose, digitRuns) => {
+  if (!loose && range[start] === '0') {
+    return start + 1
+  }
+  // Strict syntax allows an initial nonzero digit plus MAX_LENGTH digits.
+  return findDigitsEndIndex(range, start, loose ? MAX_LENGTH : MAX_LENGTH + 1, digitRuns)
+}
+
+/**
+ * Reads one piece of a prerelease name, such as beta or 1 in beta.1.
+ * Tries the letter-or-hyphen form first, then the number-only form.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position where the identifier should begin.
+ * @param {boolean} loose Whether numeric identifiers may have leading zeros.
+ * @param {DigitRunCache} digitRuns Shared digit-run cache, updated as needed.
+ * @returns {number} The position after the identifier, or start if none matches.
+ * @example findPrereleaseIdentifierEndIndex('beta.1', 0, false, digitRuns) // 4, at the dot
+ * @example findPrereleaseIdentifierEndIndex('001beta', 0, false, digitRuns) // 7
+ */
+const findPrereleaseIdentifierEndIndex = (range, start, loose, digitRuns) => {
+  const digitsEnd = findDigitsEndIndex(range, start, MAX_LENGTH, digitRuns)
+  // The legacy regex tries a nonnumeric identifier before a numeric one.
+  if (isLetter(range[digitsEnd]) || range[digitsEnd] === '-') {
+    let end = digitsEnd + 1
+    const limit = end + MAX_SAFE_BUILD_LENGTH
+    while (end < limit && isIdentifierCharacter(range[end])) {
+      end++
+    }
+    return end
+  }
+  return findVersionNumberEndIndex(range, start, loose, digitRuns)
+}
+
+/**
+ * Reads a prerelease suffix such as -beta.1, one dot-separated piece at a time.
+ * Loose mode also allows the name without its opening hyphen.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position where the suffix should begin, including -.
+ * @param {boolean} loose Whether the opening hyphen is optional and zeros allowed.
+ * @param {DigitRunCache} digitRuns Shared digit-run cache, updated as needed.
+ * @returns {number} The position after the matched suffix, or start if absent.
+ * @example findPrereleaseEndIndex('-beta.1+sha', 0, false, digitRuns) // 7, at the plus
+ * @example findPrereleaseEndIndex('beta', 0, false, digitRuns) // 0; no opening hyphen
+ */
+const findPrereleaseEndIndex = (range, start, loose, digitRuns) => {
+  const hyphen = range[start] === '-'
+  if (!loose && !hyphen) {
+    return start
+  }
+  const identifierStart = start + (hyphen ? 1 : 0)
+  let end = findPrereleaseIdentifierEndIndex(range, identifierStart, loose, digitRuns)
+  if (end === identifierStart) {
+    if (!loose || !hyphen) {
+      return start
+    }
+    // In loose syntax, a lone hyphen can itself be the identifier.
+    end = findPrereleaseIdentifierEndIndex(range, start, loose, digitRuns)
+  }
+  while (range[end] === '.') {
+    const next = findPrereleaseIdentifierEndIndex(range, end + 1, loose, digitRuns)
+    if (next === end + 1) {
+      break
+    }
+    end = next
+  }
+  return end
+}
+
+/**
+ * Reads one build-name piece, such as sha or 123 in +sha.123.
+ * Stops at a disallowed character or the old regex's length limit.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position where the identifier should begin.
+ * @returns {number} The position after the identifier, or start if none matches.
+ * @example findBuildIdentifierEndIndex('sha.123', 0) // 3, at the dot
+ * @example findBuildIdentifierEndIndex('001', 0) // 3; leading zeros are allowed
+ */
+const findBuildIdentifierEndIndex = (range, start) => {
+  let end = start
+  while (end - start < MAX_SAFE_BUILD_LENGTH && isIdentifierCharacter(range[end])) {
+    end++
+  }
+  return end
+}
+
+/**
+ * Reads optional build metadata such as +sha.123.
+ * Leaves the position unchanged if there is no plus sign followed by a name.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position where the opening + should be.
+ * @returns {number} The position after the matched metadata, or start if absent.
+ * @example findBuildEndIndex('+sha.123 <2', 0) // 8, at the space
+ * @example findBuildEndIndex('+', 0) // 0; a plus sign alone is not a match
+ */
+const findBuildEndIndex = (range, start) => {
+  if (range[start] !== '+') {
+    return start
+  }
+  let end = findBuildIdentifierEndIndex(range, start + 1)
+  if (end === start + 1) {
+    return start
+  }
+  while (range[end] === '.') {
+    const next = findBuildIdentifierEndIndex(range, end + 1)
+    if (next === end + 1) {
+      break
+    }
+    end = next
+  }
+  return end
+}
+
+/**
+ * Reads three numbers separated by dots, then any prerelease and build suffixes.
+ * Uses loose rules, so forms such as 01.02.03beta can match here.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position of the first number, after any prefix.
+ * @param {DigitRunCache} digitRuns Shared digit-run cache, updated as needed.
+ * @returns {number} The position after the version match, or start if none matches.
+ * @example findLooseFullVersionEndIndex('1.2.3-beta+sha <2', 0, digitRuns) // 14
+ * @example findLooseFullVersionEndIndex('1.2', 0, digitRuns) // 0; needs three numbers
+ */
+const findLooseFullVersionEndIndex = (range, start, digitRuns) => {
+  let end = start
+  for (let component = 0; component < 3; component++) {
+    const next = findVersionNumberEndIndex(range, end, true, digitRuns)
+    if (next === end) {
+      return start
+    }
+    end = next
+    if (component < 2) {
+      if (range[end] !== '.') {
+        return start
+      }
+      end++
+    }
+  }
+  const prereleaseEnd = findPrereleaseEndIndex(range, end, true, digitRuns)
+  return findBuildEndIndex(range, prereleaseEnd)
+}
+
+/**
+ * Reads one component of a partial or wildcard version, such as 2 or x in 2.x.
+ * Numbers use strict leading-zero rules; wildcards take up one character.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position where the component should begin.
+ * @param {DigitRunCache} digitRuns Shared digit-run cache, updated as needed.
+ * @returns {number} The position after the component, or start if none matches.
+ * @example findPartialVersionComponentEndIndex('2.x', 0, digitRuns) // 1, at the dot
+ * @example findPartialVersionComponentEndIndex('2.x', 2, digitRuns) // 3, after x
+ */
+const findPartialVersionComponentEndIndex = (range, start, digitRuns) => {
+  if (isDigit(range[start])) {
+    return findVersionNumberEndIndex(range, start, false, digitRuns)
+  }
+  return isVersionStart(range[start]) ? start + 1 : start
+}
+
+/**
+ * Reads up to three components, allowing forms such as 1, 1.2, or 1.x.
+ * After the third component, also reads any strict prerelease and build suffixes.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position of a number or wildcard, after any prefix.
+ * @param {DigitRunCache} digitRuns Shared digit-run cache, updated as needed.
+ * @returns {number} The position after the matched version text.
+ * @example findPartialVersionEndIndex('1.x <2', 0, digitRuns) // 3, at the space
+ * @example findPartialVersionEndIndex('1.', 0, digitRuns) // 1; the trailing dot is unread
+ */
+const findPartialVersionEndIndex = (range, start, digitRuns) => {
+  let end = findPartialVersionComponentEndIndex(range, start, digitRuns)
+  for (let component = 0; component < 2; component++) {
+    if (range[end] !== '.') {
+      return end
+    }
+    const next = findPartialVersionComponentEndIndex(range, end + 1, digitRuns)
+    if (next === end + 1) {
+      return end
+    }
+    end = next
+  }
+  const prereleaseEnd = findPrereleaseEndIndex(range, end, false, digitRuns)
+  return findBuildEndIndex(range, prereleaseEnd)
+}
+
+/**
+ * Finds where a version match ends, without deciding whether the range is valid.
+ * Tries a loose full version first, then a partial or wildcard version, just
+ * like the old regex's LOOSEPLAIN and XRANGEPLAIN alternatives.
+ *
+ * @param {string} range The text to read; it is not changed.
+ * @param {number} start The position of a number or wildcard, after any prefix.
+ * @param {DigitRunCache} digitRuns Shared digit-run cache, updated as needed.
+ * @returns {number} The position where scanning the next candidate can resume.
+ * @example findVersionEndIndex('1.2.3 <2', 0, digitRuns) // 5, at the space
+ * @example findVersionEndIndex('1.x <2', 0, digitRuns) // 3, at the space
+ */
+const findVersionEndIndex = (range, start, digitRuns) => {
+  const fullVersionEnd = findLooseFullVersionEndIndex(range, start, digitRuns)
+  return fullVersionEnd !== start
+    ? fullVersionEnd
+    : findPartialVersionEndIndex(range, start, digitRuns)
+}
+
+/**
+ * Finds the one whitespace character the old replacement would remove.
+ * Keeps leading whitespace, skips an optional operator, and checks immediately
+ * after it. Returns -1 if there is nothing to remove.
+ *
+ * @param {string} range The text containing a candidate already found by the caller.
+ * @param {number} matchStart The candidate's position, including leading whitespace.
+ * @returns {number} The position of the removable whitespace, or -1 if absent.
+ * @example findRemovableWhitespaceIndex(' > 1', 0) // 2; keep the space at position 0
+ * @example findRemovableWhitespaceIndex('>1', 0) // -1
+ */
+const findRemovableWhitespaceIndex = (range, matchStart) => {
+  let position = matchStart
+  if (isWhitespace(range[position])) {
+    position++
+  }
+  if (range[position] === '<' || range[position] === '>') {
+    position++
+  }
+  if (range[position] === '=') {
+    position++
+  }
+  return isWhitespace(range[position]) ? position : -1
+}
+
+/**
+ * Joins an operator to its version, turning > 1.2.3 into >1.2.3.
+ * Copies everything else according to the old regex's matching rules.
+ * Moves forward through prefixes and whole versions to avoid repeatedly
+ * searching the same characters on long inputs.
+ *
+ * @param {string} range The range text to process; the original string is unchanged.
+ * @returns {string} The range with matched operator whitespace removed.
+ * @example trimComparatorWhitespace('> 1.2.3 < 2') // '>1.2.3 <2'
+ * @example trimComparatorWhitespace('> invalid') // '> invalid'
+ */
+const trimComparatorWhitespace = range => {
+  let result = ''
+  let copyFrom = 0
+  let cursor = 0
+  const digitRuns = { start: -1, end: -1, previousStart: -1, previousEnd: -1 }
+
+  while (cursor < range.length) {
+    const matchStart = cursor
+    if (range[cursor] === '<' || range[cursor] === '>') {
+      cursor++
+    } else if (!isVersionPrefix(range[cursor]) && !isVersionStart(range[cursor])) {
+      cursor++
+      continue
+    }
+
+    // Consume a v/=/whitespace run once, even when no version follows it.
+    while (cursor < range.length && isVersionPrefix(range[cursor])) {
+      cursor++
+    }
+    if (!isVersionStart(range[cursor])) {
+      continue
+    }
+
+    const whitespacePosition = findRemovableWhitespaceIndex(range, matchStart)
+    if (whitespacePosition !== -1) {
+      result += range.slice(copyFrom, whitespacePosition)
+      copyFrom = whitespacePosition + 1
+    }
+
+    // Skip the entire match, so a prerelease's trailing v cannot be
+    // reconsidered as the prefix of another version.
+    cursor = findVersionEndIndex(range, cursor, digitRuns)
+  }
+
+  return result + range.slice(copyFrom)
+}
+
+module.exports = trimComparatorWhitespace
+
+
+/***/ }),
+
+/***/ 34960:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
 // Determine if version is greater than all the versions possible in the range.
-const outside = __webpack_require__(36419)
+const outside = __webpack_require__(94572)
 const gtr = (version, range, options) => outside(version, range, '>', options)
 module.exports = gtr
 
 
 /***/ }),
 
-/***/ 68604:
+/***/ 49013:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const Range = __webpack_require__(3991)
+const Range = __webpack_require__(38002)
 const intersects = (r1, r2, options) => {
   r1 = new Range(r1, options)
   r2 = new Range(r2, options)
@@ -2786,12 +3261,12 @@ module.exports = intersects
 
 /***/ }),
 
-/***/ 39982:
+/***/ 20137:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const outside = __webpack_require__(36419)
+const outside = __webpack_require__(94572)
 // Determine if version is less than all the versions possible in the range
 const ltr = (version, range, options) => outside(version, range, '<', options)
 module.exports = ltr
@@ -2799,13 +3274,13 @@ module.exports = ltr
 
 /***/ }),
 
-/***/ 13692:
+/***/ 27389:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
-const Range = __webpack_require__(3991)
+const SemVer = __webpack_require__(29375)
+const Range = __webpack_require__(38002)
 
 const maxSatisfying = (versions, range, options) => {
   let max = null
@@ -2833,13 +3308,13 @@ module.exports = maxSatisfying
 
 /***/ }),
 
-/***/ 37054:
+/***/ 66079:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
-const Range = __webpack_require__(3991)
+const SemVer = __webpack_require__(29375)
+const Range = __webpack_require__(38002)
 const minSatisfying = (versions, range, options) => {
   let min = null
   let minSV = null
@@ -2866,14 +3341,14 @@ module.exports = minSatisfying
 
 /***/ }),
 
-/***/ 39325:
+/***/ 78286:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
-const Range = __webpack_require__(3991)
-const gt = __webpack_require__(33292)
+const SemVer = __webpack_require__(29375)
+const Range = __webpack_require__(38002)
+const gt = __webpack_require__(61211)
 
 const minVersion = (range, loose) => {
   range = new Range(range, loose)
@@ -2936,20 +3411,20 @@ module.exports = minVersion
 
 /***/ }),
 
-/***/ 36419:
+/***/ 94572:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const SemVer = __webpack_require__(94628)
-const Comparator = __webpack_require__(11296)
+const SemVer = __webpack_require__(29375)
+const Comparator = __webpack_require__(28823)
 const { ANY } = Comparator
-const Range = __webpack_require__(3991)
-const satisfies = __webpack_require__(48854)
-const gt = __webpack_require__(33292)
-const lt = __webpack_require__(79651)
-const lte = __webpack_require__(86016)
-const gte = __webpack_require__(28953)
+const Range = __webpack_require__(38002)
+const satisfies = __webpack_require__(27215)
+const gt = __webpack_require__(61211)
+const lt = __webpack_require__(90260)
+const lte = __webpack_require__(78385)
+const gte = __webpack_require__(96456)
 
 const outside = (version, range, hilo, options) => {
   version = new SemVer(version, options)
@@ -3025,7 +3500,7 @@ module.exports = outside
 
 /***/ }),
 
-/***/ 47069:
+/***/ 10968:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -3033,8 +3508,8 @@ module.exports = outside
 // given a set of versions and a range, create a "simplified" range
 // that includes the same versions that the original range does
 // If the original range is shorter than the simplified one, return that.
-const satisfies = __webpack_require__(48854)
-const compare = __webpack_require__(52912)
+const satisfies = __webpack_require__(27215)
+const compare = __webpack_require__(26361)
 module.exports = (versions, range, options) => {
   const set = []
   let first = null
@@ -3081,16 +3556,16 @@ module.exports = (versions, range, options) => {
 
 /***/ }),
 
-/***/ 18760:
+/***/ 65773:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const Range = __webpack_require__(3991)
-const Comparator = __webpack_require__(11296)
+const Range = __webpack_require__(38002)
+const Comparator = __webpack_require__(28823)
 const { ANY } = Comparator
-const satisfies = __webpack_require__(48854)
-const compare = __webpack_require__(52912)
+const satisfies = __webpack_require__(27215)
+const compare = __webpack_require__(26361)
 
 // Complex range `r1 || r2 || ...` is a subset of `R1 || R2 || ...` iff:
 // - Every simple range `r1, r2, ...` is a null set, OR
@@ -3337,12 +3812,12 @@ module.exports = subset
 
 /***/ }),
 
-/***/ 32271:
+/***/ 50266:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const Range = __webpack_require__(3991)
+const Range = __webpack_require__(38002)
 
 // Mostly just for testing and legacy API reasons
 const toComparators = (range, options) =>
@@ -3354,12 +3829,12 @@ module.exports = toComparators
 
 /***/ }),
 
-/***/ 86466:
+/***/ 23637:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
-const Range = __webpack_require__(3991)
+const Range = __webpack_require__(38002)
 const validRange = (range, options) => {
   try {
     // Return '*' instead of '' so that truthiness works.
@@ -4985,7 +5460,7 @@ module.exports = __webpack_require__(63291)["default"];
 
 /***/ }),
 
-/***/ 30155:
+/***/ 12281:
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 // ESM COMPAT FLAG
@@ -5496,7 +5971,7 @@ __webpack_require__.d(__webpack_exports__, {
   window_function: () => (/* reexport */ window_function)
 });
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/utils/core.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/utils/core.js
 
 /**
  * @file Core utility functions/classes for Transformers.js.
@@ -5685,7 +6160,7 @@ var dist_namespaceObject = /*#__PURE__*/__webpack_require__.t(dist, 2);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/onnxruntime-web@1.14.0/node_modules/onnxruntime-web/dist/ort-web.node.js
 var ort_web_node = __webpack_require__(49606);
 var ort_web_node_namespaceObject = /*#__PURE__*/__webpack_require__.t(ort_web_node, 2);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/backends/onnx.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/backends/onnx.js
 /**
  * @file Handler file for choosing the correct version of ONNX Runtime, based on the environment.
  * Ideally, we could import the `onnxruntime-web` and `onnxruntime-node` packages only when needed,
@@ -5737,7 +6212,7 @@ if (typeof process !== 'undefined' && process?.release?.name === 'node') {
     }
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/env.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/env.js
 /**
  * @file Module used to configure Transformers.js.
  * 
@@ -5867,7 +6342,7 @@ function isEmpty(obj) {
 }
 
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/utils/hub.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/utils/hub.js
 
 /**
  * @file Utility functions to interact with the Hugging Face Hub (https://huggingface.co/models)
@@ -6527,7 +7002,7 @@ function pathJoin(...parts) {
     return parts.join('/');
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/utils/maths.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/utils/maths.js
 
 /**
  * @file Helper module for mathematical processing. 
@@ -7514,7 +7989,7 @@ function bankers_round(x) {
     return br;
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/utils/tensor.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/utils/tensor.js
 /**
  * @file Helper module for `Tensor` processing.
  * 
@@ -8752,7 +9227,7 @@ function quantize_embeddings(tensor, precision) {
     return new Tensor(dtype, outputData, [tensor.dims[0], tensor.dims[1] / 8]);
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/utils/data-structures.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/utils/data-structures.js
 
 /**
  * @file Custom data structures.
@@ -10737,7 +11212,7 @@ var Template = class {
 };
 
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/tokenizers.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/tokenizers.js
 
 /**
  * @file Tokenizers are used to prepare textual inputs for a model.
@@ -15206,7 +15681,7 @@ class AutoTokenizer {
     }
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/configs.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/configs.js
 
 /**
  * @file Helper module for using model configs. For more information, see the corresponding
@@ -15313,7 +15788,7 @@ class AutoConfig {
     }
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/utils/generation.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/utils/generation.js
 
 /**
  * @file Classes, functions, and utilities for generation.
@@ -16180,7 +16655,7 @@ class BeamSearchSampler extends Sampler {
     }
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/models.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/models.js
 
 /**
  * @file Definitions of all models available in Transformers.js.
@@ -22420,7 +22895,7 @@ class VitsModelOutput extends ModelOutput {
 var external_node_util_ = __webpack_require__(57975);
 // EXTERNAL MODULE: external "node:stream"
 var external_node_stream_ = __webpack_require__(57075);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/is.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/is.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -22579,11 +23054,11 @@ var detect_libc = __webpack_require__(77456);
 var external_node_child_process_ = __webpack_require__(31421);
 // EXTERNAL MODULE: external "node:crypto"
 var external_node_crypto_ = __webpack_require__(77598);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/index.js
-var semver = __webpack_require__(21621);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/package.json
+// EXTERNAL MODULE: ../../node_modules/.pnpm/semver@7.8.6/node_modules/semver/index.js
+var semver = __webpack_require__(96388);
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/package.json
 const package_namespaceObject = /*#__PURE__*/JSON.parse('{"rE":"0.35.5","wj":{"@img/sharp-darwin-arm64":"0.35.5","@img/sharp-darwin-x64":"0.35.5","@img/sharp-freebsd-wasm32":"0.35.5","@img/sharp-libvips-darwin-arm64":"1.3.4","@img/sharp-libvips-darwin-x64":"1.3.4","@img/sharp-libvips-linux-arm":"1.3.4","@img/sharp-libvips-linux-arm64":"1.3.4","@img/sharp-libvips-linux-ppc64":"1.3.4","@img/sharp-libvips-linux-riscv64":"1.3.4","@img/sharp-libvips-linux-s390x":"1.3.4","@img/sharp-libvips-linux-x64":"1.3.4","@img/sharp-libvips-linuxmusl-arm64":"1.3.4","@img/sharp-libvips-linuxmusl-x64":"1.3.4","@img/sharp-linux-arm":"0.35.5","@img/sharp-linux-arm64":"0.35.5","@img/sharp-linux-ppc64":"0.35.5","@img/sharp-linux-riscv64":"0.35.5","@img/sharp-linux-s390x":"0.35.5","@img/sharp-linux-x64":"0.35.5","@img/sharp-linuxmusl-arm64":"0.35.5","@img/sharp-linuxmusl-x64":"0.35.5","@img/sharp-webcontainers-wasm32":"0.35.5","@img/sharp-win32-arm64":"0.35.5","@img/sharp-win32-ia32":"0.35.5","@img/sharp-win32-x64":"0.35.5"},"sP":{"r":">=20.9.0"},"$W":{"_":">=8.18.7"}}');
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/libvips.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/libvips.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -22797,7 +23272,7 @@ const useGlobalLibvips = (logger) => {
   useGlobalLibvips
 });
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/sharp.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/sharp.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -22973,7 +23448,7 @@ if (!sharp) {
 
 /* harmony default export */ const dist_sharp = (sharp);
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/constructor.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/constructor.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -23486,7 +23961,7 @@ Object.assign(Sharp.prototype, { clone });
  */
 /* harmony default export */ const dist_constructor = (Sharp);
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/input.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/input.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -24307,7 +24782,7 @@ function stats (callback) {
   Sharp.align = align;
 });
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/resize.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/resize.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -24926,7 +25401,7 @@ function trim (options) {
   Sharp.position = position;
 });
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/composite.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/composite.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -25141,7 +25616,7 @@ function composite (images) {
   Sharp.blend = blend;
 });
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/operation.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/operation.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -26147,7 +26622,7 @@ function modulate (options) {
 
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@img+colour@1.1.0/node_modules/@img/colour/index.cjs
 var _img_colour = __webpack_require__(2814);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/colour.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/colour.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -26348,7 +26823,7 @@ function _setBackgroundColourOption (key, value) {
   Sharp.colorspace = colourspace;
 });
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/channel.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/channel.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -26529,7 +27004,7 @@ function bandbool (boolOp) {
 
 // EXTERNAL MODULE: external "node:path"
 var external_node_path_ = __webpack_require__(76760);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/output.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/output.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -28321,7 +28796,7 @@ function _pipeline (callback, stack) {
 var external_node_events_ = __webpack_require__(78474);
 // EXTERNAL MODULE: external "node:os"
 var external_node_os_ = __webpack_require__(48161);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/utility.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/utility.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -28624,7 +29099,7 @@ function unblock (options) {
   Sharp.unblock = unblock;
 });
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.6/node_modules/sharp/dist/index.mjs
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.12/node_modules/sharp/dist/index.mjs
 /*!
   Copyright 2013 Lovell Fuller and others.
   SPDX-License-Identifier: Apache-2.0
@@ -28651,7 +29126,7 @@ utility(dist_constructor);
 
 /* harmony default export */ const sharp_dist = (dist_constructor);
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/utils/image.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/utils/image.js
 
 /**
  * @file Helper module for image processing. 
@@ -29384,7 +29859,7 @@ class RawImage {
     }
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/utils/audio.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/utils/audio.js
 /**
  * @file Helper module for audio processing. 
  * 
@@ -30054,7 +30529,7 @@ function window_function(window_length, name, {
     return window;
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/processors.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/processors.js
 
 /**
  * @file Processors are used to prepare non-textual inputs (e.g., image or audio) for a model.
@@ -32289,7 +32764,7 @@ class AutoProcessor {
 //////////////////////////////////////////////////
 
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/pipelines.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/pipelines.js
 /**
  * @file Pipelines provide a high-level, easy to use, API for running machine learning models.
  * 
@@ -35530,7 +36005,7 @@ async function loadItems(mapping, model, pretrainedOptions) {
 
     return result;
 }
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.6/node_modules/@xenova/transformers/src/transformers.js
+;// CONCATENATED MODULE: ../../node_modules/.pnpm/@xenova+transformers@2.17.2_@types+node@26.6.12/node_modules/@xenova/transformers/src/transformers.js
 /**
  * @file Entry point for the Transformers.js library. Only the exports from this file
  * are available to the end user, and are grouped as follows:
