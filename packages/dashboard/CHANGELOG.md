@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.11](https://github.com/Drift-CI/drift-ci/compare/dashboard-v1.2.10...dashboard-v1.2.11) (2026-12-22)
+
+
+### Bug Fixes
+
+* **dashboard:** accept runs with cases that could not be scored ([#245](https://github.com/Drift-CI/drift-ci/issues/245)) ([313e819](https://github.com/Drift-CI/drift-ci/commit/313e81965ca30e77a68efab299dabc8c4fc0f577))
+
 ## [1.2.10](https://github.com/Drift-CI/drift-ci/compare/dashboard-v1.2.9...dashboard-v1.2.10) (2026-12-22)
 
 
