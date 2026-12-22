@@ -26,7 +26,7 @@ export interface RunListRow {
   total: number;
   passed: number;
   regressions: number;
-  avgScore: number;
+  avgScore: number | null;
 }
 
 const MAX_SELECTED = 8;

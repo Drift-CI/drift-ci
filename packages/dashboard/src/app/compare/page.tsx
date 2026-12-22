@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { ScorePill } from '@/components/score-pill';
 import { PageShell } from '@/components/page-shell';
 import { getDb } from '@/lib/db';
-import { getRunById, type RunDetail } from '@/lib/queries';
+import { formatScore } from '@/lib/format';
+import { getRunById, runAvgScore, type RunCase, type RunDetail } from '@/lib/queries';
 import { requireSession } from '@/lib/require-session';
 
 export const dynamic = 'force-dynamic';
@@ -13,19 +14,12 @@ interface PageProps {
   searchParams: Promise<{ runs?: string }>;
 }
 
-interface RunCase {
-  caseId: string;
-  score: number;
-  threshold?: number;
-  status?: string;
-}
-
 interface FetchedRun {
   id: string;
   provider: string;
   suiteId: string;
   cases: RunCase[];
-  avgScore: number;
+  avgScore: number | null;
 }
 
 export default async function ComparePage({
@@ -195,7 +189,9 @@ async function ComparisonView({ ids }: { ids: string[] }): Promise<JSX.Element> 
                   </td>
                 ))}
                 <td className="px-4 py-2 text-neutral-600 dark:text-neutral-400">
-                  {row.winnerIndex === null
+                  {row.scores.every((s) => s === null)
+                    ? <span className="text-neutral-400">—</span>
+                    : row.winnerIndex === null
                     ? <span className="italic">tie</span>
                     : <span className="font-mono text-xs">{shortName(found[row.winnerIndex].provider)}</span>}
                 </td>
@@ -216,7 +212,7 @@ async function ComparisonView({ ids }: { ids: string[] }): Promise<JSX.Element> 
                       : ''
                   }`}
                 >
-                  {r.avgScore.toFixed(3)}
+                  {formatScore(r.avgScore)}
                 </td>
               ))}
               <td className="px-4 py-2"></td>
@@ -259,17 +255,13 @@ function pickWinnerIndex(scores: Array<number | null>): number | null {
 }
 
 function extractRun(row: RunDetail): FetchedRun {
-  const data = row.data as
-    | { cases?: RunCase[]; summary?: { avgScore?: number } }
-    | null;
-  const cases = data?.cases ?? [];
-  const avgScore = typeof data?.summary?.avgScore === 'number' ? data.summary.avgScore : 0;
+  const data = row.data as { cases?: RunCase[] } | null;
   return {
     id: row.id,
     provider: row.provider,
     suiteId: row.suiteId,
-    cases,
-    avgScore,
+    cases: data?.cases ?? [],
+    avgScore: runAvgScore(row),
   };
 }
 

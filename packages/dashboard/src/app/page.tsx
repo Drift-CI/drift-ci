@@ -6,7 +6,7 @@ import { PageShell } from '@/components/page-shell';
 import { RunListWithPicker, type RunListRow } from '@/components/run-list-with-picker';
 import { clampLimit, decodeCursor } from '@/lib/cursor';
 import { getDb } from '@/lib/db';
-import { listRunsPaged, type RunListItem } from '@/lib/queries';
+import { listRunsPaged, runAvgScore, type RunListItem } from '@/lib/queries';
 import { requireSession } from '@/lib/require-session';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ interface RunSummary {
   total: number;
   passed: number;
   regressions: number;
-  avgScore: number;
+  avgScore: number | null;
 }
 
 function readSummary(item: RunListItem): RunSummary {
@@ -25,7 +25,7 @@ function readSummary(item: RunListItem): RunSummary {
     total: typeof s.total === 'number' ? s.total : 0,
     passed: typeof s.passed === 'number' ? s.passed : 0,
     regressions: typeof s.regressions === 'number' ? s.regressions : 0,
-    avgScore: typeof s.avgScore === 'number' ? s.avgScore : NaN,
+    avgScore: runAvgScore(item),
   };
 }
 

@@ -17,6 +17,10 @@ describe('formatScore', () => {
     expect(formatScore(Number.NaN)).toBe('—');
   });
 
+  it('renders an unscored case (null) as the em-dash placeholder', () => {
+    expect(formatScore(null)).toBe('—');
+  });
+
   it('renders Infinity as the em-dash placeholder', () => {
     expect(formatScore(Number.POSITIVE_INFINITY)).toBe('—');
   });

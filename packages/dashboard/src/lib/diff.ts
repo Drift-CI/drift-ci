@@ -100,3 +100,15 @@ export function diffLines(before: string, after: string): DiffLine[] {
   }
   return out.reverse();
 }
+
+/**
+ * Diff a case's previous output against its current one, or null when
+ * either is missing. A request that failed has no output, and comparing
+ * against '' would show the whole previous output as deleted.
+ */
+export function diffOutputs(
+  previous: string | null | undefined,
+  current: string | null,
+): DiffLine[] | null {
+  return previous == null || current === null ? null : diffLines(previous, current);
+}

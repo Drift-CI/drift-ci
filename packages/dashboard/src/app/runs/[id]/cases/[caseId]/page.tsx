@@ -9,8 +9,8 @@ import { ScorePill } from '@/components/score-pill';
 import { StatusBadge } from '@/components/status-badge';
 import { TimelineChart } from '@/components/timeline-chart';
 import { getDb } from '@/lib/db';
-import { diffLines, diffStats } from '@/lib/diff';
-import { formatDateTime, formatLatency, shortId } from '@/lib/format';
+import { diffOutputs, diffStats } from '@/lib/diff';
+import { formatDateTime, formatLatency, formatScore, shortId } from '@/lib/format';
 import {
   extractCase,
   getCaseTimeline,
@@ -68,10 +68,7 @@ export default async function CaseDetailPage({
   const breakdown = c.evaluatorBreakdown ?? {};
   const breakdownEntries = Object.entries(breakdown);
 
-  const diff =
-    previous && previous.output != null
-      ? diffLines(previous.output, c.output ?? '')
-      : null;
+  const diff = diffOutputs(previous?.output, c.output);
   const stats = diff ? diffStats(diff) : null;
 
   return (
@@ -191,11 +188,16 @@ export default async function CaseDetailPage({
               <span title={previous.capturedAt.toISOString()}>
                 {formatDateTime(previous.capturedAt)}
               </span>{' '}
-              · score {previous.score.toFixed(3)} →{' '}
-              <span className="font-mono">{c.score.toFixed(3)}</span>
+              · score {formatScore(previous.score)} →{' '}
+              <span className="font-mono">{formatScore(c.score)}</span>
             </p>
             <DiffView diff={diff} stats={stats} />
           </>
+        ) : c.output === null ? (
+          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+            This run has no output for this case, so there is nothing to
+            compare.
+          </p>
         ) : previous ? (
           <p className="text-sm text-neutral-500 dark:text-neutral-400">
             Previous snapshot found (run{' '}
@@ -205,8 +207,7 @@ export default async function CaseDetailPage({
           </p>
         ) : (
           <p className="text-sm text-neutral-500 dark:text-neutral-400">
-            No prior baseline for this case yet — this is its first recorded
-            run.
+            No earlier scored run of this case to compare with.
           </p>
         )}
       </section>

@@ -1,7 +1,7 @@
 /** Tiny formatting helpers shared across SSR pages. Pure for testability. */
 
-export function formatScore(n: number): string {
-  return Number.isFinite(n) ? n.toFixed(3) : '—';
+export function formatScore(n: number | null): string {
+  return n !== null && Number.isFinite(n) ? n.toFixed(3) : '—';
 }
 
 export function formatLatency(ms: number): string {
