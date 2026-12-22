@@ -113958,6 +113958,32 @@ function isMissingAtRevision(stderr) {
     return /does not exist|exists on disk, but not in/.test(stderr);
 }
 
+;// CONCATENATED MODULE: ./src/inputs.ts
+/**
+ * Parsers for the Action's numeric inputs. An empty input means "not given". Anything invalid
+ * throws, because falling back to a default would quietly switch a check off.
+ */
+function parseThreshold(raw) {
+    const value = raw.trim();
+    if (value === '')
+        return undefined;
+    const n = Number(value);
+    // Number reads 0x1 as 1, and parseFloat reads 10% as 10. They agree only on a decimal number.
+    if (n !== Number.parseFloat(value) || n < 0 || n > 1) {
+        throw new Error(`threshold must be a number from 0 to 1; got "${raw}"`);
+    }
+    return n;
+}
+function parseMaxUnscored(raw) {
+    const value = raw.trim();
+    if (value === '')
+        return undefined;
+    if (!/^\d+$/.test(value)) {
+        throw new Error(`max-unscored must be a whole number of 0 or more; got "${raw}"`);
+    }
+    return Number(value);
+}
+
 ;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
 
 // functions
@@ -123684,6 +123710,8 @@ const StorageConfigSchema = object({
 const ThresholdsSchema = object({
     regression: schemas_number().min(0).max(1).default(0.1),
     alert: schemas_number().min(0).max(1).default(0.2),
+    /** Fail a run in which more cases than this couldn't be scored. No limit when omitted. */
+    maxUnscored: schemas_number().int().min(0).optional(),
 });
 const RedactPatternSchema = object({
     name: schemas_string()
@@ -211915,6 +211943,27 @@ function renderTestcase(result, cls, classname) {
 }
 //# sourceMappingURL=junit.js.map
 ;// CONCATENATED MODULE: ../core/dist/engine/unscored.js
+
+const MAX_IDS = 10;
+const MAX_ERROR_CHARS = 300;
+/**
+ * A provider's error as one line that's safe in a CI log. It can quote the API key (Node does when a
+ * key has a line break in it), and GitHub Actions runs `##[command]` found anywhere in a line.
+ */
+function printable(error) {
+    return redaction_redactSecrets(error)
+        .text.replace(/"[^"]*" is an invalid header value/g, '"[REDACTED]" is an invalid header value')
+        .replace(/\s+/g, ' ')
+        .replaceAll('##[', '# #[')
+        .trim();
+}
+/** " First error: …" on one line, or '' when no unscored case recorded an error. */
+function firstError(run) {
+    const error = printable(run.cases.find((c) => c.status !== 'pass' && c.error)?.error ?? '');
+    if (!error)
+        return '';
+    return ` First error: ${error.length > MAX_ERROR_CHARS ? `${error.slice(0, MAX_ERROR_CHARS)}…` : error}`;
+}
 /**
  * When a run scored no case at all (bad key, no credit, a retired model…), a message naming the
  * first error; otherwise null. Such a run proves nothing, so callers must fail it rather than
@@ -211923,9 +211972,26 @@ function renderTestcase(result, cls, classname) {
 function nothingScoredMessage(run) {
     if (run.cases.length === 0 || run.cases.some((c) => c.status === 'pass'))
         return null;
-    const first = run.cases.find((c) => c.error)?.error?.replace(/\s+/g, ' ').trim();
-    const detail = first ? ` First error: ${first.length > 300 ? `${first.slice(0, 300)}…` : first}` : '';
-    return `drift-ci: no case could be scored (0 of ${run.cases.length}), so nothing was tested.${detail}`;
+    return `drift-ci: no case could be scored (0 of ${run.cases.length}), so nothing was tested.${firstError(run)}`;
+}
+/**
+ * Reports the cases that got no score (any status but `pass`), or null when there are none.
+ * `maxUnscored` is the opt-in limit; without it, a partly scored run is reported but doesn't fail.
+ */
+function checkUnscored(run, maxUnscored) {
+    const nothingScored = nothingScoredMessage(run);
+    if (nothingScored)
+        return { message: nothingScored, fails: true };
+    const ids = run.cases.filter((c) => c.status !== 'pass').map((c) => c.caseId);
+    if (ids.length === 0)
+        return null;
+    const limit = maxUnscored === undefined ? '' : ` (limit: ${maxUnscored})`;
+    const more = ids.length > MAX_IDS ? ` and ${ids.length - MAX_IDS} more` : '';
+    return {
+        message: `drift-ci: ${ids.length} of ${run.cases.length} cases could not be scored${limit}: ` +
+            `${ids.slice(0, MAX_IDS).join(', ')}${more}.${firstError(run)}`,
+        fails: maxUnscored !== undefined && ids.length > maxUnscored,
+    };
 }
 //# sourceMappingURL=unscored.js.map
 ;// CONCATENATED MODULE: ../core/dist/engine/index.js
@@ -217405,14 +217471,19 @@ function renderCommentWith(input, compact) {
     const evaluatorErrorCases = run.cases.filter((c) => c.status === 'evaluator-error');
     const unscored = run.cases.filter((c) => c.status !== 'pass').length;
     const nothingScored = unscored > 0 && unscored === run.cases.length;
-    const statusEmoji = regressionSet.size > 0 || nothingScored ? '🔴' : unscored > 0 ? '🟠' : '🟢';
+    const failsUnscored = checkUnscored(run, summary.maxUnscored)?.fails ?? false;
+    const unscoredText = `${unscored} case(s) could not be scored`;
+    const overLimit = failsUnscored && !nothingScored ? `${unscoredText} (limit: ${summary.maxUnscored})` : null;
+    const statusEmoji = regressionSet.size > 0 || failsUnscored ? '🔴' : unscored > 0 ? '🟠' : '🟢';
     const statusText = regressionSet.size > 0
-        ? `**${regressionSet.size} regression(s) detected**`
+        ? `**${regressionSet.size} regression(s) detected${overLimit ? `, and ${overLimit}` : ''}**`
         : nothingScored
             ? '**No case could be scored**'
-            : unscored > 0
-                ? `**No regressions, but ${unscored} case(s) could not be scored**`
-                : '**All cases passed**';
+            : overLimit
+                ? `**${overLimit}**`
+                : unscored > 0
+                    ? `**No regressions, but ${unscoredText}**`
+                    : '**All cases passed**';
     const headerLine = `${statusText} — ${summary.total} case(s), avg score ` +
         `**${formatScore(summary.avgScore)}**, avg latency **${formatLatency(summary.avgLatencyMs)}**`;
     const tableHeader = '|   | Case | Score | Δ vs baseline | Latency |\n|---|---|---|---|---|';
@@ -217617,10 +217688,10 @@ function renderRow(c, state) {
         ? '🔴'
         : state.stale
             ? '⚠️'
-            : c.status === 'evaluator-error'
-                ? '🟠'
-                : comment_TRANSIENT_STATUSES.has(c.status)
-                    ? '🟡'
+            : comment_TRANSIENT_STATUSES.has(c.status)
+                ? '🟡'
+                : c.status !== 'pass'
+                    ? '🟠'
                     : state.improvement
                         ? '🟢'
                         : '🟢';
@@ -217873,6 +217944,7 @@ async function runAction(inputs, writers, deps = {}) {
         ? deps.providerFor(loaded.config, inputs)
         : resolveProvider(loaded.config, inputs);
     const regressionThreshold = inputs.threshold ?? loaded.config.thresholds.regression;
+    const maxUnscored = inputs.maxUnscored ?? loaded.config.thresholds.maxUnscored;
     const needsJudge = suiteNeedsJudge(suite);
     const judgeProvider = needsJudge
         ? resolveJudgeProvider(loaded.config, provider, inputs)
@@ -217895,7 +217967,8 @@ async function runAction(inputs, writers, deps = {}) {
         timeoutMs: loaded.config.timeoutMs,
         defaultThreshold: regressionThreshold,
     });
-    writers.info(`drift-ci: running ${suite.cases.length} case(s) against ${provider.name} (threshold=${regressionThreshold})`);
+    writers.info(`drift-ci: running ${suite.cases.length} case(s) against ${provider.name} ` +
+        `(threshold=${regressionThreshold}, max unscored=${maxUnscored ?? 'no limit'})`);
     let run;
     try {
         run = await runner.run(suite);
@@ -217918,6 +217991,8 @@ async function runAction(inputs, writers, deps = {}) {
         judgeHash,
     });
     run.summary.regressions = deltas.regressions.length;
+    if (maxUnscored !== undefined)
+        run.summary.maxUnscored = maxUnscored;
     const junitPath = (0,external_node_path_.resolve)(inputs.runnerTemp, 'drift-junit.xml');
     (0,external_node_fs_.mkdirSync)((0,external_node_path_.dirname)(junitPath), { recursive: true });
     (0,external_node_fs_.writeFileSync)(junitPath, renderJUnitXml({ run, suite, deltas }));
@@ -217972,10 +218047,12 @@ async function runAction(inputs, writers, deps = {}) {
         writers.setFailed(`drift-ci: ${deltas.regressions.length} regression(s) detected: ` +
             deltas.regressions.join(', '));
     }
-    // Not a regression, so it fails whatever fail-on-regression says, like an aborted run.
-    const nothingScored = nothingScoredMessage(run);
-    if (nothingScored)
-        writers.setFailed(nothingScored);
+    // Unscored cases aren't regressions, so this ignores fail-on-regression, like an aborted run.
+    const unscored = checkUnscored(run, maxUnscored);
+    if (unscored?.fails)
+        writers.setFailed(unscored.message);
+    else if (unscored)
+        writers.warning(unscored.message);
     return {
         regressionCount: deltas.regressions.length,
         avgScore: run.summary.avgScore,
@@ -218177,11 +218254,12 @@ function buildGitContext(ctx) {
 
 
 
-/* c8 ignore start -- thin @actions/core glue; exercised by the end-to-end action workflow, not by unit tests. */
+
+/* c8 ignore start -- thin @actions/core glue; exercised by the end-to-end action workflow. Unit tests cover only the numeric inputs and error reporting. */
 function readInputs(prContext, isFork, forkHeadRef, baseRef) {
     const runnerTemp = process.env.RUNNER_TEMP ?? process.env.TMPDIR ?? process.env.TEMP ?? '/tmp';
-    const thresholdRaw = getInput('threshold');
-    const threshold = thresholdRaw ? Number.parseFloat(thresholdRaw) : undefined;
+    const threshold = parseThreshold(getInput('threshold'));
+    const maxUnscored = parseMaxUnscored(getInput('max-unscored'));
     const baselineSourceRaw = (getInput('baseline-source') || 'branch');
     const baselineSource = baselineSourceRaw === 'main' ? 'main' : 'branch';
     return {
@@ -218191,6 +218269,7 @@ function readInputs(prContext, isFork, forkHeadRef, baseRef) {
         apiKey: getInput('api-key') || undefined,
         model: getInput('model') || undefined,
         threshold,
+        maxUnscored,
         baselineSource,
         baselineDir: '.drift/baseline',
         failOnRegression: getBooleanInput('fail-on-regression'),
@@ -218332,13 +218411,17 @@ const writers = {
     warning: (msg) => warning(msg),
     setFailed: (msg) => setFailed(msg),
 };
-const { prContext, isFork, forkHeadRef, baseRef } = detectPrContext();
-const deps = {
-    commentApi: buildCommentApi(),
-    gitOps: buildGitOps(),
-    getIDToken: (aud) => getIDToken(aud),
-};
-runAction(readInputs(prContext, isFork, forkHeadRef, baseRef), writers, deps).catch((err) => {
+// Everything runs inside main(), so a bad input is reported as a failed check, not a stack trace.
+async function main() {
+    const { prContext, isFork, forkHeadRef, baseRef } = detectPrContext();
+    const deps = {
+        commentApi: buildCommentApi(),
+        gitOps: buildGitOps(),
+        getIDToken: (aud) => getIDToken(aud),
+    };
+    await runAction(readInputs(prContext, isFork, forkHeadRef, baseRef), writers, deps);
+}
+main().catch((err) => {
     setFailed(err instanceof Error ? err.message : String(err));
     process.exit(1);
 });
