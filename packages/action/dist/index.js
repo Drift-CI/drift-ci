@@ -211914,7 +211914,22 @@ function renderTestcase(result, cls, classname) {
     return `${head}>\n      <${tag} type="${type}" message="${message}" />\n    </testcase>`;
 }
 //# sourceMappingURL=junit.js.map
+;// CONCATENATED MODULE: ../core/dist/engine/unscored.js
+/**
+ * When a run scored no case at all (bad key, no credit, a retired model…), a message naming the
+ * first error; otherwise null. Such a run proves nothing, so callers must fail it rather than
+ * report "no regressions".
+ */
+function nothingScoredMessage(run) {
+    if (run.cases.length === 0 || run.cases.some((c) => c.status === 'pass'))
+        return null;
+    const first = run.cases.find((c) => c.error)?.error?.replace(/\s+/g, ' ').trim();
+    const detail = first ? ` First error: ${first.length > 300 ? `${first.slice(0, 300)}…` : first}` : '';
+    return `drift-ci: no case could be scored (0 of ${run.cases.length}), so nothing was tested.${detail}`;
+}
+//# sourceMappingURL=unscored.js.map
 ;// CONCATENATED MODULE: ../core/dist/engine/index.js
+
 
 
 
@@ -217388,10 +217403,16 @@ function renderCommentWith(input, compact) {
     const noScoreSet = new Set(deltas.noScore);
     const transientCases = run.cases.filter((c) => comment_TRANSIENT_STATUSES.has(c.status));
     const evaluatorErrorCases = run.cases.filter((c) => c.status === 'evaluator-error');
-    const statusEmoji = regressionSet.size > 0 ? '🔴' : '🟢';
+    const unscored = run.cases.filter((c) => c.status !== 'pass').length;
+    const nothingScored = unscored > 0 && unscored === run.cases.length;
+    const statusEmoji = regressionSet.size > 0 || nothingScored ? '🔴' : unscored > 0 ? '🟠' : '🟢';
     const statusText = regressionSet.size > 0
         ? `**${regressionSet.size} regression(s) detected**`
-        : '**All cases passed**';
+        : nothingScored
+            ? '**No case could be scored**'
+            : unscored > 0
+                ? `**No regressions, but ${unscored} case(s) could not be scored**`
+                : '**All cases passed**';
     const headerLine = `${statusText} — ${summary.total} case(s), avg score ` +
         `**${formatScore(summary.avgScore)}**, avg latency **${formatLatency(summary.avgLatencyMs)}**`;
     const tableHeader = '|   | Case | Score | Δ vs baseline | Latency |\n|---|---|---|---|---|';
@@ -217951,6 +217972,10 @@ async function runAction(inputs, writers, deps = {}) {
         writers.setFailed(`drift-ci: ${deltas.regressions.length} regression(s) detected: ` +
             deltas.regressions.join(', '));
     }
+    // Not a regression, so it fails whatever fail-on-regression says, like an aborted run.
+    const nothingScored = nothingScoredMessage(run);
+    if (nothingScored)
+        writers.setFailed(nothingScored);
     return {
         regressionCount: deltas.regressions.length,
         avgScore: run.summary.avgScore,
