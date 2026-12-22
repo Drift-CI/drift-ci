@@ -223,6 +223,11 @@ budget.
   `RUN_ABORTED_TRANSIENT` state from the core engine — a signal that
   the upstream provider is degraded, not a behaviour regression.
 
+The step also fails, whatever `fail-on-regression` says, when **no case could
+be scored** (for example a bad API key or an account with no credit): nothing
+was tested, so a green check would be misleading. The message names the first
+error.
+
 ## Invariants worth knowing
 
 - **Baselines are git-committed JSON files.** There is no "promote"

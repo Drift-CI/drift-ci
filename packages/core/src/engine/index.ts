@@ -6,3 +6,4 @@ export * from './redaction.js';
 export * from './junit.js';
 export * from './compare.js';
 export * from './context.js';
+export * from './unscored.js';

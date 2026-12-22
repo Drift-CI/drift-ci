@@ -63,11 +63,17 @@ function renderCommentWith(input: RenderCommentInput, compact: boolean): string 
   const transientCases = run.cases.filter((c) => TRANSIENT_STATUSES.has(c.status));
   const evaluatorErrorCases = run.cases.filter((c) => c.status === 'evaluator-error');
 
-  const statusEmoji = regressionSet.size > 0 ? '🔴' : '🟢';
+  const unscored = run.cases.filter((c) => c.status !== 'pass').length;
+  const nothingScored = unscored > 0 && unscored === run.cases.length;
+  const statusEmoji = regressionSet.size > 0 || nothingScored ? '🔴' : unscored > 0 ? '🟠' : '🟢';
   const statusText =
     regressionSet.size > 0
       ? `**${regressionSet.size} regression(s) detected**`
-      : '**All cases passed**';
+      : nothingScored
+        ? '**No case could be scored**'
+        : unscored > 0
+          ? `**No regressions, but ${unscored} case(s) could not be scored**`
+          : '**All cases passed**';
 
   const headerLine =
     `${statusText} — ${summary.total} case(s), avg score ` +

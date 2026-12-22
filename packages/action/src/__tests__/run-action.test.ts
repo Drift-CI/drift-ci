@@ -237,6 +237,52 @@ describe('runAction', () => {
     expect(writers.failures).toEqual([]);
   });
 
+  describe('runs where nothing was scored', () => {
+    const failing = (fail: (n: number) => boolean) => {
+      let n = 0;
+      return new MockProvider({
+        responder: () => {
+          if (!fail(n++)) return 'hi';
+          const e = new Error('Your credit balance is too low') as Error & { status: number };
+          e.status = 400;
+          return e;
+        },
+      });
+    };
+
+    it('fails, naming the first error, even with fail-on-regression off', async () => {
+      const writers = makeWriters();
+      const created: string[] = [];
+      await runAction(
+        makeInputs(ws, {
+          failOnRegression: false,
+          postComment: true,
+          prContext: { owner: 'o', repo: 'r', prNumber: 1 },
+        }),
+        writers,
+        {
+          providerFor: () => failing(() => true),
+          commentApi: {
+            list: async () => [],
+            create: async ({ body }) => (created.push(body), { id: 1 }),
+            update: async () => {},
+          },
+        },
+      );
+      expect(writers.failures).toHaveLength(1);
+      expect(writers.failures[0]).toMatch(/no case could be scored \(0 of 2\)/);
+      expect(writers.failures[0]).toContain('Your credit balance is too low');
+      expect(created[0]).not.toMatch(/All cases passed/);
+      expect(created[0]).toMatch(/No case could be scored/);
+    });
+
+    it('still passes when at least one case was scored', async () => {
+      const writers = makeWriters();
+      await runAction(makeInputs(ws), writers, { providerFor: () => failing((n) => n === 0) });
+      expect(writers.failures).toEqual([]);
+    });
+  });
+
   it('warns and falls back to branch baselines when baseline-source=main has no gitOps', async () => {
     const writers = makeWriters();
     await runAction(makeInputs(ws, { baselineSource: 'main' }), writers);

@@ -99,7 +99,7 @@ A gate that fails at random gets switched off. drift-ci is built so that a red c
 
 - **Repeated sampling.** Run each case several times and drift-ci scores the median, so a single odd answer can't fail the build.
 - **Outages aren't regressions.** Rate limits, timeouts and network errors get their own statuses. If too many cases fail that way, the run aborts with exit code `2`, which your CI can tell apart from a real regression.
-- **Broken scorers aren't regressions.** If an evaluator can't produce a score, the case is reported as unscored rather than failed.
+- **Broken scorers aren't regressions.** If an evaluator can't produce a score, the case is reported as unscored rather than failed. If no case can be scored, the run fails, because nothing was tested.
 - **Judge changes are flagged, not failed.** Swapping the LLM judge's model raises a "stale judge" warning instead of a wave of false regressions.
 
 ### It can grade fuzzy output
@@ -268,7 +268,7 @@ Copy-ready suites for chatbots, RAG, classification and tool calling are in [exa
 |---|---|
 | `0` | No regressions |
 | `1` | At least one case regressed past the threshold |
-| `2` | Run aborted because too many provider calls failed (rate limits, timeouts). Not a regression. |
+| `2` | Nothing reliable to report: the run was aborted because too many provider calls failed (rate limits, timeouts), or no case could be scored at all (for example a bad API key or no credit). Not a regression. |
 
 ### Accepting changes
 

@@ -15,6 +15,7 @@ import {
   loadConfigFromFile,
   loadSuiteFromFile,
   MemoryStorage,
+  nothingScoredMessage,
   Runner,
   RUN_ABORTED_TRANSIENT,
   renderJUnitXml,
@@ -213,6 +214,11 @@ async function runWithStorage(
   }
 
   if (deltas && deltas.regressions.length > 0) return 1;
+  const nothingScored = nothingScoredMessage(run);
+  if (nothingScored) {
+    console.error(nothingScored);
+    return 2;
+  }
   return 0;
 }
 

@@ -18,7 +18,7 @@ import {
   type RunResult,
 } from '@drift-ci/core';
 
-const forced = vi.hoisted(() => ({ rateLimit: false }));
+const forced = vi.hoisted(() => ({ rateLimit: false, badRequest: false }));
 vi.mock('@drift-ci/core', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@drift-ci/core')>();
   return {
@@ -31,6 +31,11 @@ vi.mock('@drift-ci/core', async (importOriginal) => {
             e.status = 429;
             return e;
           },
+        });
+      }
+      if (forced.badRequest) {
+        return new actual.MockProvider({
+          responder: () => Object.assign(new Error('Your credit balance is too low'), { status: 400 }),
         });
       }
       return actual.createProvider(cfg);
@@ -177,6 +182,18 @@ cases:
     expect(code).toBe(0);
     const payload = JSON.parse(chunks.join('')) as { run: { summary: { total: number } } };
     expect(payload.run.summary.total).toBe(1);
+  });
+
+  it('exits 2 when no case could be scored, naming the first error', async () => {
+    forced.badRequest = true;
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(await executeRun(undefined, opts(ws))).toBe(2);
+      expect(errSpy.mock.calls.flat().join('\n')).toMatch(/no case could be scored \(0 of 2\).*credit balance is too low/);
+    } finally {
+      forced.badRequest = false;
+      errSpy.mockRestore();
+    }
   });
 
   it('skips baseline comparison when --no-baseline is passed', async () => {
