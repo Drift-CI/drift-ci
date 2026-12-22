@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.12.0](https://github.com/Drift-CI/drift-ci/compare/core-v1.11.2...core-v1.12.0) (2026-12-22)
+
+
+### Features
+
+* fail a run when more cases than `max-unscored` (`thresholds.maxUnscored`) can't be scored ([0d3c916](https://github.com/Drift-CI/drift-ci/commit/0d3c9169206fa9c5256082544e2ca9da82557a7a))
+
+
+### Bug Fixes
+
+* **action:** don't show a green row in the PR comment for a case that failed authentication ([0d3c916](https://github.com/Drift-CI/drift-ci/commit/0d3c9169206fa9c5256082544e2ca9da82557a7a))
+* **action:** stop with an error when `threshold` isn't a number from 0 to 1, instead of switching the regression check off. Values such as `10%` or `10` meant the check could never fail. Values such as `0.1%` or `0,1` were read as 0.1 and 0. Workflows with any of these now fail until the value is corrected ([0d3c916](https://github.com/Drift-CI/drift-ci/commit/0d3c9169206fa9c5256082544e2ca9da82557a7a))
+* keep API keys out of the provider error shown when cases can't be scored ([0d3c916](https://github.com/Drift-CI/drift-ci/commit/0d3c9169206fa9c5256082544e2ca9da82557a7a))
+
 ## [1.11.2](https://github.com/Drift-CI/drift-ci/compare/core-v1.11.1...core-v1.11.2) (2026-12-22)
 
 
