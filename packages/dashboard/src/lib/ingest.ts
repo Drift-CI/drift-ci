@@ -22,7 +22,8 @@ const CaseResultSchema = z
     caseId: z.string(),
     runId: z.string(),
     output: z.string().nullable(),
-    score: z.number(),
+    // null when the case could not be scored: core reports NaN, which JSON turns into null.
+    score: z.number().nullable(),
     threshold: z.number(),
     latencyMs: z.number(),
     status: CaseStatusSchema,
@@ -73,6 +74,9 @@ export interface IngestOutcome {
  *    backing up the DB-level immutability trigger so repeat POSTs are
  *    no-ops rather than errors.
  *
+ * Snapshots are a history of scores, so a case that could not be scored
+ * gets none. It is still stored, with its error, in the run itself.
+ *
  * When `context` is missing, snapshots are skipped entirely — the run
  * envelope is stored but we can't derive suiteHash. Callers SHOULD
  * supply context; the receiver accepts bare runs to avoid hard-fails
@@ -105,7 +109,7 @@ export async function ingestRun(
   if (context?.suiteHashes) {
     for (const caseResult of run.cases) {
       const suiteHash = context.suiteHashes[caseResult.caseId];
-      if (!suiteHash) {
+      if (!suiteHash || caseResult.score === null) {
         snapshotsSkipped += 1;
         continue;
       }

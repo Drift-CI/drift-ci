@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { getDb } from '@/lib/db';
-import { diffLines, diffStats } from '@/lib/diff';
+import { diffOutputs, diffStats } from '@/lib/diff';
 import {
   extractCase,
   getPreviousSnapshotForCase,
@@ -49,10 +49,7 @@ export async function GET(
       caseId,
       currentRunCapturedAt: run.completedAt,
     });
-    const diff =
-      previous && previous.output != null
-        ? diffLines(previous.output, caseResult.output ?? '')
-        : null;
+    const diff = diffOutputs(previous?.output, caseResult.output);
     return NextResponse.json(
       {
         ok: true,

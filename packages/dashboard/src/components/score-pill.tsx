@@ -2,7 +2,8 @@ import type { JSX } from 'react';
 import { formatScore } from '@/lib/format';
 
 interface ScorePillProps {
-  score: number;
+  /** null when there is no score to show. */
+  score: number | null;
   threshold?: number;
 }
 
@@ -17,8 +18,8 @@ export function ScorePill({ score, threshold }: ScorePillProps): JSX.Element {
   );
 }
 
-function pickTone(score: number, threshold?: number): string {
-  if (Number.isNaN(score)) {
+function pickTone(score: number | null, threshold?: number): string {
+  if (score === null || Number.isNaN(score)) {
     return 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400';
   }
   if (typeof threshold === 'number') {

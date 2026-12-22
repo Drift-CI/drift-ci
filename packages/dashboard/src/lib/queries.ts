@@ -108,7 +108,8 @@ export async function getRunById(
 export interface RunCase {
   caseId: string;
   output: string | null;
-  score: number;
+  /** null when the case could not be scored; `status` and `error` say why. */
+  score: number | null;
   threshold: number;
   latencyMs: number;
   status: string;
@@ -122,6 +123,17 @@ export function extractCase(run: RunDetail, caseId: string): RunCase | null {
   if (!data?.cases) return null;
   const found = data.cases.find((c) => c.caseId === caseId);
   return found ?? null;
+}
+
+/**
+ * The run's average score, or null when no case was scored. The runner
+ * reports 0 for such a run, which would read as the worst possible score.
+ */
+export function runAvgScore(run: Pick<RunListItem, 'data'>): number | null {
+  const data = run.data as { cases?: RunCase[]; summary?: { avgScore?: unknown } } | null;
+  const avgScore = data?.summary?.avgScore;
+  if (typeof avgScore !== 'number') return null;
+  return data?.cases?.some((c) => c.score !== null) ? avgScore : null;
 }
 
 // ─── snapshot history ───────────────────────────────────────────────────

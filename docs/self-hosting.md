@@ -154,7 +154,7 @@ The GitHub Action ignores `storage` and syncs through its own inputs instead:
 ```
 
 The action POSTs each completed run to `POST /api/v1/runs` and inserts
-one `baseline_snapshots` row per case. The drift timeline on the
+one `baseline_snapshots` row per scored case. The drift timeline on the
 case-detail page is fed by those snapshot rows — they outlive run
 retention by design (no FK from snapshots to runs).
 

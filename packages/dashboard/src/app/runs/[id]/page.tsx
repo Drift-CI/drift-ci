@@ -7,8 +7,8 @@ import { PageShell } from '@/components/page-shell';
 import { ScorePill } from '@/components/score-pill';
 import { StatusBadge } from '@/components/status-badge';
 import { getDb } from '@/lib/db';
-import { formatDateTime, formatLatency, shortId } from '@/lib/format';
-import { getRunById, type RunCase } from '@/lib/queries';
+import { formatDateTime, formatLatency, formatScore, shortId } from '@/lib/format';
+import { getRunById, runAvgScore, type RunCase } from '@/lib/queries';
 import { requireSession } from '@/lib/require-session';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +25,6 @@ interface RunData {
     transient?: number;
     evaluatorErrors?: number;
     regressions?: number;
-    avgScore?: number;
     avgLatencyMs?: number;
   };
 }
@@ -91,7 +90,11 @@ export default async function RunDetailPage({
         </Link>
       }
     >
-      <SummaryGrid summary={summary} startedAt={run.startedAt} />
+      <SummaryGrid
+        summary={summary}
+        avgScore={runAvgScore(run)}
+        startedAt={run.startedAt}
+      />
 
       {cases.length === 0 ? (
         <EmptyState title="No cases recorded for this run." />
@@ -104,9 +107,11 @@ export default async function RunDetailPage({
 
 function SummaryGrid({
   summary,
+  avgScore,
   startedAt,
 }: {
   summary: NonNullable<RunData['summary']>;
+  avgScore: number | null;
   startedAt: Date;
 }): JSX.Element {
   const stats: Array<{ label: string; value: string; emphasis?: boolean }> = [
@@ -126,10 +131,7 @@ function SummaryGrid({
     },
     {
       label: 'Avg score',
-      value:
-        typeof summary.avgScore === 'number'
-          ? summary.avgScore.toFixed(3)
-          : '—',
+      value: formatScore(avgScore),
     },
     {
       label: 'Avg latency',

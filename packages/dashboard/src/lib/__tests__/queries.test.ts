@@ -5,6 +5,7 @@ import {
   getPreviousSnapshotForCase,
   getRunById,
   listRunsPaged,
+  runAvgScore,
   type RunListItem,
 } from '../queries';
 import type { Db } from '../db';
@@ -339,5 +340,26 @@ describe('extractCase', () => {
   it('returns null when data is null', () => {
     const run = { ...makeRow('r', '2026-04-25T00:00:00Z'), data: null };
     expect(extractCase(run, 'a')).toBeNull();
+  });
+});
+
+describe('runAvgScore', () => {
+  const run = (data: unknown): RunListItem => ({ ...makeRow('r', '2026-04-25T00:00:00Z'), data });
+
+  it('returns the average reported by the runner', () => {
+    expect(runAvgScore(run({ cases: [{ score: 1 }, { score: null }], summary: { avgScore: 1 } }))).toBe(1);
+  });
+
+  it('keeps a real average of 0', () => {
+    expect(runAvgScore(run({ cases: [{ score: 0 }], summary: { avgScore: 0 } }))).toBe(0);
+  });
+
+  it('returns null when no case was scored, although the runner reports 0', () => {
+    expect(runAvgScore(run({ cases: [{ score: null }, { score: null }], summary: { avgScore: 0 } }))).toBeNull();
+  });
+
+  it('returns null when the run has no average', () => {
+    expect(runAvgScore(run({ cases: [{ score: 1 }], summary: {} }))).toBeNull();
+    expect(runAvgScore(run(null))).toBeNull();
   });
 });

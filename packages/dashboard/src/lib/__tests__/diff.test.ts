@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { diffLines, diffStats, splitLines } from '../diff';
+import { diffLines, diffStats, splitLines, diffOutputs } from '../diff';
 
 describe('splitLines', () => {
   it('returns an empty array for an empty string', () => {
@@ -81,5 +81,24 @@ describe('diffStats', () => {
 
   it('returns all-zeros for an empty diff', () => {
     expect(diffStats([])).toEqual({ added: 0, removed: 0, unchanged: 0 });
+  });
+});
+
+describe('diffOutputs', () => {
+  it('diffs two recorded outputs', () => {
+    expect(diffOutputs('a', 'b')).toEqual(diffLines('a', 'b'));
+  });
+
+  it('treats an empty output as an output', () => {
+    expect(diffOutputs('a', '')).toEqual(diffLines('a', ''));
+  });
+
+  it('returns null when this run has no output, instead of showing the old one as deleted', () => {
+    expect(diffOutputs('a', null)).toBeNull();
+  });
+
+  it('returns null when the previous output is not available', () => {
+    expect(diffOutputs(null, 'b')).toBeNull();
+    expect(diffOutputs(undefined, 'b')).toBeNull();
   });
 });

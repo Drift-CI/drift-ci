@@ -104,6 +104,21 @@ function makeEnvelope(overrides: Partial<IngestEnvelope> = {}): IngestEnvelope {
   };
 }
 
+/**
+ * What a client really sends when `c2` could not be scored: core reports the
+ * score as NaN, and JSON turns NaN into null.
+ */
+function makeUnscoredEnvelope(): unknown {
+  const env = makeEnvelope();
+  env.run.cases[1] = {
+    ...env.run.cases[1],
+    score: Number.NaN,
+    status: 'evaluator-error',
+    error: 'judge model not found',
+  };
+  return JSON.parse(JSON.stringify(env));
+}
+
 // ─── envelope validation ────────────────────────────────────────────────
 
 describe('IngestEnvelopeSchema', () => {
@@ -125,6 +140,21 @@ describe('IngestEnvelopeSchema', () => {
   it('rejects a run with a bad ISO timestamp', () => {
     const bad = makeEnvelope();
     bad.run.startedAt = 'yesterday';
+    expect(IngestEnvelopeSchema.safeParse(bad).success).toBe(false);
+  });
+
+  it('accepts a case that could not be scored', () => {
+    const parsed = IngestEnvelopeSchema.safeParse(makeUnscoredEnvelope());
+    expect(parsed.error?.issues).toBeUndefined();
+    expect(parsed.data?.run.cases.map((c) => c.score)).toEqual([1, null]);
+  });
+
+  it.each([['missing', undefined], ['a string', '1']])('rejects a score that is %s', (_, score) => {
+    const env = makeEnvelope();
+    const bad = {
+      ...env,
+      run: { ...env.run, cases: [{ ...env.run.cases[0], score }] },
+    };
     expect(IngestEnvelopeSchema.safeParse(bad).success).toBe(false);
   });
 
@@ -188,6 +218,24 @@ describe('ingestRun', () => {
     const out = await ingestRun(db, env);
     expect(out.snapshotsWritten).toBe(1);
     expect(out.snapshotsSkipped).toBe(1);
+    expect(tables.baseline_snapshots.rows.map((r) => r.caseId)).toEqual(['c1']);
+  });
+
+  it('stores a run with an unscored case, but adds no score history for that case', async () => {
+    const { db, tables } = createFakeDb();
+    const env = IngestEnvelopeSchema.parse(makeUnscoredEnvelope());
+    const out = await ingestRun(db, env);
+    expect(out).toMatchObject({
+      runInserted: true,
+      snapshotsWritten: 1,
+      snapshotsSkipped: 1,
+    });
+    expect(tables.runs.rows[0].data).toMatchObject({
+      cases: [
+        { caseId: 'c1', score: 1 },
+        { caseId: 'c2', score: null, status: 'evaluator-error', error: 'judge model not found' },
+      ],
+    });
     expect(tables.baseline_snapshots.rows.map((r) => r.caseId)).toEqual(['c1']);
   });
 

@@ -27,7 +27,7 @@ export function TimelineChart({
   if (points.length === 0) {
     return (
       <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-neutral-300 bg-white p-4 text-sm text-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400">
-        No history yet — this is the first recorded score for this case.
+        No scores recorded for this case yet.
       </div>
     );
   }

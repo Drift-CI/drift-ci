@@ -2998,7 +2998,7 @@ export class HttpStorage implements StorageAdapter {
 }
 ```
 
-**`baseline_snapshots` population and immutability.** When the dashboard receiver ingests a run, it writes one `baseline_snapshots` row per case, capturing `{ caseId, runId, suiteHash, judgeHash?, score, redactions? }` from the incoming payload. The row is written exactly once per `(caseId, runId)` tuple and MUST NOT be updated thereafter — it is a read-only cache for timeline rendering, not a source of truth. The canonical baseline remains the git-committed `.drift/baseline/<case>.json` file. Consumers (timeline API, dashboard chart) reading `baseline_snapshots` are computing "what was compared against on run X," not "what the current baseline is." If a baseline is reverted in git, the snapshot row still records the historical comparison — that is the feature, not a bug.
+**`baseline_snapshots` population and immutability.** When the dashboard receiver ingests a run, it writes one `baseline_snapshots` row per scored case, capturing `{ caseId, runId, suiteHash, judgeHash?, score, redactions? }` from the incoming payload. The row is written exactly once per `(caseId, runId)` tuple and MUST NOT be updated thereafter — it is a read-only cache for timeline rendering, not a source of truth. The canonical baseline remains the git-committed `.drift/baseline/<case>.json` file. Consumers (timeline API, dashboard chart) reading `baseline_snapshots` are computing "what was compared against on run X," not "what the current baseline is." If a baseline is reverted in git, the snapshot row still records the historical comparison — that is the feature, not a bug.
 
 ---
 
