@@ -41,6 +41,7 @@ export function renderSummary(
       `${run.summary.failed} config errors, ` +
       `${run.summary.regressions} regressions`,
   );
+  emit(`Unscored limit: ${run.summary.maxUnscored ?? 'none'}`);
   emit(`Avg score:   ${run.summary.avgScore.toFixed(3)}`);
   emit(`Avg latency: ${run.summary.avgLatencyMs.toFixed(1)} ms`);
   if (loaded.upgradedInMemory) {

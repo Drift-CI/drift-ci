@@ -76,6 +76,18 @@ function makeCtx(overrides: Partial<RunEndContext> = {}): RunEndContext {
 }
 
 describe('TextReporter', () => {
+  it('shows the limit on unscored cases', () => {
+    const none = new CollectingStream();
+    new TextReporter({ out: none }).onRunEnd(makeCtx());
+    expect(none.written).toContain('Unscored limit: none\n');
+
+    const ctx = makeCtx();
+    ctx.run.summary.maxUnscored = 0;
+    const zero = new CollectingStream();
+    new TextReporter({ out: zero }).onRunEnd(ctx);
+    expect(zero.written).toContain('Unscored limit: 0\n');
+  });
+
   it('renders summary with per-case lines', () => {
     const stream = new CollectingStream();
     const reporter = new TextReporter({ out: stream });
