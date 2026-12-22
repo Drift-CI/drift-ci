@@ -323,6 +323,7 @@ describe('runAction', () => {
       expect(writers.failures).toHaveLength(1);
       expect(writers.failures[0]).toMatch(MESSAGE);
       expect(writers.failures[0]).toContain('(limit: 0)');
+      expect(writers.infos[0]).toContain('max unscored=0)');
       expect(writers.warnings.some((w) => MESSAGE.test(w))).toBe(false);
     });
 

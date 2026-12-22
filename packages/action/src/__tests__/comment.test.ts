@@ -104,6 +104,7 @@ describe('renderComment', () => {
       [{ unscored: 2 }, '🟠 **No regressions, but 2 case(s) could not be scored**'],
       [{ unscored: 2, limit: 2 }, '🟠 **No regressions, but 2 case(s) could not be scored**'],
       [{ unscored: 2, limit: 1 }, '🔴 **2 case(s) could not be scored (limit: 1)**'],
+      [{ unscored: 2, limit: 0 }, '🔴 **2 case(s) could not be scored (limit: 0)**'],
       [{ unscored: 3, limit: 1 }, '🔴 **No case could be scored**'],
       [{ unscored: 2, regressions: ['c3'] }, '🔴 **1 regression(s) detected**'],
       [
@@ -258,6 +259,17 @@ describe('renderComment', () => {
     expect(out).toMatch(/`provider-network`: `c2`/);
     // Status icon for transient rows is 🟡, not 🔴.
     expect(out).toMatch(/\| 🟡 \| `c1` \| — \| — \| /);
+  });
+
+  it.each([
+    ['provider-auth', '🟠'],
+    ['evaluator-error', '🟠'],
+    ['timeout', '🟡'],
+  ] as const)('marks the row of a %s case with %s, never 🟢', (status, icon) => {
+    const run = makeRun([makeCase('c1', { status, score: Number.NaN }), makeCase('c2')]);
+    const out = renderComment(baseInput({ run, deltas: { ...emptyDeltas(), noScore: ['c1'] } }));
+    expect(out).toContain(`| ${icon} | \`c1\` | — |`);
+    expect(out).toContain('| 🟢 | `c2` |');
   });
 
   it('renders an evaluator-error badge with 🟠', () => {

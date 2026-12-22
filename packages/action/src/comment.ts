@@ -336,10 +336,10 @@ function renderRow(
     ? '🔴'
     : state.stale
       ? '⚠️'
-      : c.status === 'evaluator-error'
-        ? '🟠'
-        : TRANSIENT_STATUSES.has(c.status)
-          ? '🟡'
+      : TRANSIENT_STATUSES.has(c.status)
+        ? '🟡'
+        : c.status !== 'pass'
+          ? '🟠'
           : state.improvement
             ? '🟢'
             : '🟢';
