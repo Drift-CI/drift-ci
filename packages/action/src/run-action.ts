@@ -12,6 +12,7 @@ import {
   loadConfigFromFile,
   loadSuiteFromFile,
   MemoryStorage,
+  nothingScoredMessage,
   buildIngestContext,
   renderJUnitXml,
   Runner,
@@ -275,6 +276,10 @@ export async function runAction(
         deltas.regressions.join(', '),
     );
   }
+
+  // Not a regression, so it fails whatever fail-on-regression says, like an aborted run.
+  const nothingScored = nothingScoredMessage(run);
+  if (nothingScored) writers.setFailed(nothingScored);
 
   return {
     regressionCount: deltas.regressions.length,
