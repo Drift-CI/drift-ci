@@ -1,6 +1,6 @@
 {
   "name": "@drift-ci/core",
-  "version": "1.11.1",
+  "version": "1.11.2",
   "description": "drift-ci core engine: types, providers, evaluators, storage, runner",
   "keywords": [
     "llm",
