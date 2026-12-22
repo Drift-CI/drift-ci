@@ -558,6 +558,16 @@ cases:
     expect(bodyOf(0).context.delta).toBeDefined();
   });
 
+  it('sends the limit on unscored cases, so a dashboard can show it', async () => {
+    const config = readFileSync(ws.config, 'utf8');
+    await executeRun(undefined, opts(ws));
+    expect(bodyOf(0).run.summary).not.toHaveProperty('maxUnscored');
+
+    writeFileSync(ws.config, config.replace('alert: 0.20', 'alert: 0.20\n  maxUnscored: 0'));
+    await executeRun(undefined, opts(ws));
+    expect(bodyOf(1).run.summary.maxUnscored).toBe(0);
+  });
+
   it('still saves the run once with --no-baseline', async () => {
     await executeRun(undefined, opts(ws, { baseline: false }));
     expect(fetchMock).toHaveBeenCalledTimes(1);
