@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.9](https://github.com/Drift-CI/drift-ci/compare/dashboard-v1.2.8...dashboard-v1.2.9) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** clear security advisories and update openai, vite, vitest, turbo ([#235](https://github.com/Drift-CI/drift-ci/issues/235)) ([e6692b6](https://github.com/Drift-CI/drift-ci/commit/e6692b6b9759532b31a843fc9420a87faaca5605))
+* **deps:** postgres 4 ([#238](https://github.com/Drift-CI/drift-ci/issues/238)) ([084db77](https://github.com/Drift-CI/drift-ci/commit/084db77ad2966b0fb404d56dba0bec435fe55c40))
+
 ## [1.2.8](https://github.com/Drift-CI/drift-ci/compare/dashboard-v1.2.7...dashboard-v1.2.8) (2026-11-17)
 
 
