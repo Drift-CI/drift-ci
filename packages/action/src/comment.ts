@@ -4,7 +4,7 @@ import type {
   RunResult,
   Suite,
 } from '@drift-ci/core';
-import { sampleCount } from '@drift-ci/core';
+import { checkUnscored, sampleCount } from '@drift-ci/core';
 
 import { lineDiff, outputWasTruncated, type BaselineChange } from './baseline-changes.js';
 
@@ -65,15 +65,20 @@ function renderCommentWith(input: RenderCommentInput, compact: boolean): string 
 
   const unscored = run.cases.filter((c) => c.status !== 'pass').length;
   const nothingScored = unscored > 0 && unscored === run.cases.length;
-  const statusEmoji = regressionSet.size > 0 || nothingScored ? '🔴' : unscored > 0 ? '🟠' : '🟢';
+  const failsUnscored = checkUnscored(run, summary.maxUnscored)?.fails ?? false;
+  const unscoredText = `${unscored} case(s) could not be scored`;
+  const overLimit = failsUnscored && !nothingScored ? `${unscoredText} (limit: ${summary.maxUnscored})` : null;
+  const statusEmoji = regressionSet.size > 0 || failsUnscored ? '🔴' : unscored > 0 ? '🟠' : '🟢';
   const statusText =
     regressionSet.size > 0
-      ? `**${regressionSet.size} regression(s) detected**`
+      ? `**${regressionSet.size} regression(s) detected${overLimit ? `, and ${overLimit}` : ''}**`
       : nothingScored
         ? '**No case could be scored**'
-        : unscored > 0
-          ? `**No regressions, but ${unscored} case(s) could not be scored**`
-          : '**All cases passed**';
+        : overLimit
+          ? `**${overLimit}**`
+          : unscored > 0
+            ? `**No regressions, but ${unscoredText}**`
+            : '**All cases passed**';
 
   const headerLine =
     `${statusText} — ${summary.total} case(s), avg score ` +
@@ -331,10 +336,10 @@ function renderRow(
     ? '🔴'
     : state.stale
       ? '⚠️'
-      : c.status === 'evaluator-error'
-        ? '🟠'
-        : TRANSIENT_STATUSES.has(c.status)
-          ? '🟡'
+      : TRANSIENT_STATUSES.has(c.status)
+        ? '🟡'
+        : c.status !== 'pass'
+          ? '🟠'
           : state.improvement
             ? '🟢'
             : '🟢';

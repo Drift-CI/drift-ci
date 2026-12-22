@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import {
   buildDeltaContext,
   buildIngestContext,
+  checkUnscored,
   computeDeltas,
   createEvaluatorChain,
   createProvider,
@@ -15,7 +16,6 @@ import {
   loadConfigFromFile,
   loadSuiteFromFile,
   MemoryStorage,
-  nothingScoredMessage,
   Runner,
   RUN_ABORTED_TRANSIENT,
   renderJUnitXml,
@@ -190,6 +190,8 @@ async function runWithStorage(
     await syncAbortedRun(err, storage);
     throw err;
   }
+  const maxUnscored = loaded.config.thresholds.maxUnscored;
+  if (maxUnscored !== undefined) run.summary.maxUnscored = maxUnscored;
 
   let deltas: DeltaReport | null = null;
   if (opts.baseline !== false) {
@@ -213,13 +215,10 @@ async function runWithStorage(
     console.error(`drift-ci: wrote JUnit report to ${absolute}`);
   }
 
+  const unscored = checkUnscored(run, maxUnscored);
+  if (unscored) console.error(unscored.message);
   if (deltas && deltas.regressions.length > 0) return 1;
-  const nothingScored = nothingScoredMessage(run);
-  if (nothingScored) {
-    console.error(nothingScored);
-    return 2;
-  }
-  return 0;
+  return unscored?.fails ? 2 : 0;
 }
 
 function resolveProvider(

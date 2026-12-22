@@ -88,7 +88,8 @@ The OIDC token's audience is the origin of `dashboard-url`. If `dashboard-token`
 | `provider`         | _required_           | `anthropic` \| `openai` \| `azure` \| `bedrock` \| `google` \| `vertex` \| `ollama`. |
 | `api-key`          | —                    | Provider API key. Omit for `ollama` local or mock. |
 | `model`            | — (from config)      | Override model name. |
-| `threshold`        | — (from config)      | Regression threshold 0.0–1.0. |
+| `threshold`        | — (from config)      | Regression threshold, a number from 0.0 to 1.0. Anything else, such as `10%`, stops the action with an error. |
+| `max-unscored`     | — (from config)      | Fail if more cases than this can't be scored. `0` means every case must be scored. No limit by default. |
 | `baseline-source`  | `branch`             | `branch` (PR head) or `main` (origin/main). |
 | `fail-on-regression` | `true`             | Exit non-zero if any case regressed. |
 | `post-comment`     | `true`               | Post / update a PR comment via `GITHUB_TOKEN`. |
@@ -216,17 +217,25 @@ budget.
 ## Exit codes
 
 - `0` — clean run, or intentionally skipped (fork without key).
-- `1` — one or more cases regressed beyond `threshold`. Controlled by
-  `fail-on-regression`.
-- `2` — transient provider failures exceeded the circuit-breaker
-  threshold (`max(3, 20%)` of cases). This is the
-  `RUN_ABORTED_TRANSIENT` state from the core engine — a signal that
-  the upstream provider is degraded, not a behaviour regression.
+- `1` — the step failed, and its error message says why:
+  - One or more cases regressed beyond `threshold`. Controlled by
+    `fail-on-regression`; the reasons below fail the step whatever it says.
+  - The run was aborted because too many provider calls failed
+    (`max(3, 20%)` of cases). The provider is having problems; it doesn't
+    mean your prompts got worse.
+  - **No case could be scored**, for example because of a bad API key or an
+    account with no credit. Nothing was tested, so a green check would be
+    misleading.
+  - More cases than `max-unscored` couldn't be scored.
+  - The config or the suite isn't valid, or an input such as `threshold`
+    isn't.
 
-The step also fails, whatever `fail-on-regression` says, when **no case could
-be scored** (for example a bad API key or an account with no credit): nothing
-was tested, so a green check would be misleading. The message names the first
-error.
+By default the step passes, with a warning that names the cases, when only
+**some** cases can't be scored, for example because the judge model was
+retired. To fail it instead, set a limit with `max-unscored`, or with
+`thresholds.maxUnscored` in `.drift/config.yaml`. The input overrides the
+config, so a nightly workflow can be stricter than your pull requests. Both
+need version 1.12.0 or later; older versions ignore them.
 
 ## Invariants worth knowing
 
@@ -237,8 +246,8 @@ error.
 - **The `mock` provider is disabled.** Production builds refuse to
   instantiate it (`DRIFT_ENABLE_MOCK_PROVIDER` is never set inside the
   action).
-- **Transient provider errors are not regressions.** See the exit-code
-  table above.
+- **Transient provider errors are not regressions.** See the exit
+  codes above.
 
 ## Development
 

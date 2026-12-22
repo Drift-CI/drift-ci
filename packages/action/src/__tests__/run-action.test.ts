@@ -28,7 +28,10 @@ cases:
     expected: "hi"
 `;
 
-function configWith(responses: Record<string, string>, opts: { threshold?: number } = {}): string {
+function configWith(
+  responses: Record<string, string>,
+  opts: { threshold?: number; maxUnscored?: number } = {},
+): string {
   const pairs = Object.entries(responses)
     .map(([k, v]) => `      ${JSON.stringify(k)}: ${JSON.stringify(v)}`)
     .join('\n');
@@ -44,7 +47,7 @@ storage:
   type: memory
 thresholds:
   regression: ${opts.threshold ?? 0.1}
-  alert: 0.20
+  alert: 0.20${opts.maxUnscored === undefined ? '' : `\n  maxUnscored: ${opts.maxUnscored}`}
 baseline:
   source: branch
 concurrency: 2
@@ -280,6 +283,94 @@ describe('runAction', () => {
       const writers = makeWriters();
       await runAction(makeInputs(ws), writers, { providerFor: () => failing((n) => n === 0) });
       expect(writers.failures).toEqual([]);
+    });
+  });
+
+  describe('runs where some cases were not scored', () => {
+    /** Answers `math`, and fails `greet` with an error that isn't transient. */
+    const partial = (mathAnswer = '4') =>
+      new MockProvider({
+        responder: (input) =>
+          input === 'Say hi' ? Object.assign(new Error('model not found'), { status: 404 }) : mathAnswer,
+      });
+    const MESSAGE = /1 of 2 cases could not be scored( \(limit: \d+\))?: greet\. First error: .*model not found/;
+    const useLimit = (maxUnscored: number) =>
+      writeFileSync(ws.config, configWith({ 'What is 2+2?': '4', 'Say hi': 'hi' }, { maxUnscored }));
+
+    it('warns, and passes, when no limit is set', async () => {
+      const writers = makeWriters();
+      const out = await runAction(makeInputs(ws), writers, { providerFor: () => partial() });
+      expect(writers.failures).toEqual([]);
+      expect(writers.warnings.some((w) => MESSAGE.test(w))).toBe(true);
+      expect(writers.infos[0]).toContain('(threshold=0.1, max unscored=no limit)');
+      expect(out.run?.summary).not.toHaveProperty('maxUnscored');
+    });
+
+    it('warns, and passes, at the limit from the config', async () => {
+      useLimit(1);
+      const writers = makeWriters();
+      const out = await runAction(makeInputs(ws), writers, { providerFor: () => partial() });
+      expect(writers.failures).toEqual([]);
+      expect(writers.warnings.some((w) => MESSAGE.test(w))).toBe(true);
+      expect(writers.infos[0]).toContain('(threshold=0.1, max unscored=1)');
+      expect(out.run?.summary.maxUnscored).toBe(1);
+    });
+
+    it('fails above the limit, even with fail-on-regression off', async () => {
+      useLimit(0);
+      const writers = makeWriters();
+      await runAction(makeInputs(ws, { failOnRegression: false }), writers, { providerFor: () => partial() });
+      expect(writers.failures).toHaveLength(1);
+      expect(writers.failures[0]).toMatch(MESSAGE);
+      expect(writers.failures[0]).toContain('(limit: 0)');
+      expect(writers.infos[0]).toContain('max unscored=0)');
+      expect(writers.warnings.some((w) => MESSAGE.test(w))).toBe(false);
+    });
+
+    it('lets the max-unscored input override the config, in both directions', async () => {
+      useLimit(0);
+      const looser = makeWriters();
+      await runAction(makeInputs(ws, { maxUnscored: 1 }), looser, { providerFor: () => partial() });
+      expect(looser.failures).toEqual([]);
+
+      useLimit(5);
+      const stricter = makeWriters();
+      await runAction(makeInputs(ws, { maxUnscored: 0 }), stricter, { providerFor: () => partial() });
+      expect(stricter.failures).toHaveLength(1);
+    });
+
+    it('reports a regression and too many unscored cases together', async () => {
+      useLimit(0);
+      writeFileSync(
+        join(ws.baselineDir, 'math.json'),
+        JSON.stringify({
+          caseId: 'math',
+          suiteId: 'act-suite',
+          suiteHash: computeExpectedSuiteHash('math', 'What is 2+2?', '4'),
+          score: 1,
+          output: '4',
+          outputTruncated: false,
+          outputFullHash: 'sha256:x',
+          capturedAt: '2026-04-01T00:00:00Z',
+          capturedBy: { runId: 'seed', provider: 'mock/act-model' },
+        }),
+      );
+      const writers = makeWriters();
+      await runAction(makeInputs(ws), writers, { providerFor: () => partial('wrong') });
+      expect(writers.failures).toHaveLength(2);
+      expect(writers.failures[0]).toMatch(/1 regression\(s\) detected: math/);
+      expect(writers.failures[1]).toMatch(MESSAGE);
+    });
+
+    it('sends the limit to the dashboard in the run summary', async () => {
+      const fetchMock = vi.fn(async () => new Response('{}', { status: 201 }));
+      await runAction(
+        makeInputs(ws, { maxUnscored: 0, dashboardUrl: 'https://dash.example', dashboardToken: 't' }),
+        makeWriters(),
+        { env: {}, fetch: fetchMock as unknown as typeof fetch, providerFor: () => partial() },
+      );
+      const init = fetchMock.mock.calls[0][1] as unknown as RequestInit;
+      expect(JSON.parse(init.body as string).run.summary).toMatchObject({ total: 2, passed: 1, maxUnscored: 0 });
     });
   });
 

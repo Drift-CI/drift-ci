@@ -18,7 +18,7 @@ import {
   type RunResult,
 } from '@drift-ci/core';
 
-const forced = vi.hoisted(() => ({ rateLimit: false, badRequest: false }));
+const forced = vi.hoisted(() => ({ rateLimit: false, badRequest: false, failGreet: null as { math: string } | null }));
 vi.mock('@drift-ci/core', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@drift-ci/core')>();
   return {
@@ -36,6 +36,13 @@ vi.mock('@drift-ci/core', async (importOriginal) => {
       if (forced.badRequest) {
         return new actual.MockProvider({
           responder: () => Object.assign(new Error('Your credit balance is too low'), { status: 400 }),
+        });
+      }
+      if (forced.failGreet) {
+        const { math } = forced.failGreet;
+        return new actual.MockProvider({
+          responder: (input) =>
+            input === 'Say hi' ? Object.assign(new Error('model not found'), { status: 404 }) : math,
         });
       }
       return actual.createProvider(cfg);
@@ -59,7 +66,7 @@ cases:
     expected: "hi"
 `;
 
-function configWith(responses: Record<string, string>): string {
+function configWith(responses: Record<string, string>, maxUnscored?: number): string {
   const pairs = Object.entries(responses)
     .map(([k, v]) => `      ${JSON.stringify(k)}: ${JSON.stringify(v)}`)
     .join('\n');
@@ -75,7 +82,7 @@ storage:
   type: json-file
 thresholds:
   regression: 0.10
-  alert: 0.20
+  alert: 0.20${maxUnscored === undefined ? '' : `\n  maxUnscored: ${maxUnscored}`}
 baseline:
   source: branch
 concurrency: 2
@@ -194,6 +201,52 @@ cases:
       forced.badRequest = false;
       errSpy.mockRestore();
     }
+  });
+
+  describe('when some cases were not scored', () => {
+    const RESPONSES = { 'What is 2+2?': '4', 'Say hi': 'hi' };
+    let errSpy: ReturnType<typeof vi.spyOn>;
+    const stderr = () => errSpy.mock.calls.flat().join('\n');
+
+    beforeEach(() => {
+      errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    });
+    afterEach(() => {
+      forced.failGreet = null;
+      errSpy.mockRestore();
+    });
+
+    it('exits 0 without a limit, and names the case on stderr', async () => {
+      forced.failGreet = { math: '4' };
+      expect(await executeRun(undefined, opts(ws))).toBe(0);
+      expect(stderr()).toMatch(/1 of 2 cases could not be scored: greet\. First error: .*model not found/);
+      const payload = JSON.parse(chunks.join('')) as { run: { summary: Record<string, unknown> } };
+      expect(payload.run.summary).not.toHaveProperty('maxUnscored');
+    });
+
+    it('exits 0 at the limit and 2 above it, with valid JSON on stdout', async () => {
+      forced.failGreet = { math: '4' };
+      writeFileSync(ws.config, configWith(RESPONSES, 1));
+      expect(await executeRun(undefined, opts(ws))).toBe(0);
+
+      chunks.length = 0;
+      writeFileSync(ws.config, configWith(RESPONSES, 0));
+      expect(await executeRun(undefined, opts(ws, { baseline: false }))).toBe(2);
+      expect(stderr()).toContain('1 of 2 cases could not be scored (limit: 0): greet.');
+      const payload = JSON.parse(chunks.join('')) as { run: { summary: { maxUnscored: number } } };
+      expect(payload.run.summary.maxUnscored).toBe(0);
+    });
+
+    it('exits 1 when a case also regressed, and still prints the message', async () => {
+      await executeRun(undefined, opts(ws));
+      const { executeInit } = await import('../baseline.js');
+      await executeInit(ws.suite, { baselineDir: ws.baselineDir, runsDir: ws.runsDir, config: ws.config });
+
+      forced.failGreet = { math: 'wrong' };
+      writeFileSync(ws.config, configWith(RESPONSES, 0));
+      expect(await executeRun(undefined, opts(ws))).toBe(1);
+      expect(stderr()).toContain('1 of 2 cases could not be scored (limit: 0): greet.');
+    });
   });
 
   it('skips baseline comparison when --no-baseline is passed', async () => {
@@ -503,6 +556,16 @@ cases:
     expect(code).toBe(0);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(bodyOf(0).context.delta).toBeDefined();
+  });
+
+  it('sends the limit on unscored cases, so a dashboard can show it', async () => {
+    const config = readFileSync(ws.config, 'utf8');
+    await executeRun(undefined, opts(ws));
+    expect(bodyOf(0).run.summary).not.toHaveProperty('maxUnscored');
+
+    writeFileSync(ws.config, config.replace('alert: 0.20', 'alert: 0.20\n  maxUnscored: 0'));
+    await executeRun(undefined, opts(ws));
+    expect(bodyOf(1).run.summary.maxUnscored).toBe(0);
   });
 
   it('still saves the run once with --no-baseline', async () => {

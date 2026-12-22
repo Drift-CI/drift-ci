@@ -84,6 +84,38 @@ function baseInput(overrides: Partial<RenderCommentInput> = {}): RenderCommentIn
 }
 
 describe('renderComment', () => {
+  describe('heading', () => {
+    const cases = (unscored: number, total = 3) =>
+      Array.from({ length: total }, (_, i) =>
+        makeCase(`c${i + 1}`, i < unscored ? { score: NaN, status: 'evaluator-error' } : {}),
+      );
+    const heading = (o: { unscored: number; limit?: number; regressions?: string[] }) => {
+      const run = makeRun(cases(o.unscored));
+      if (o.limit !== undefined) run.summary.maxUnscored = o.limit;
+      const lines = renderComment(
+        baseInput({ run, suite: makeSuite(['c1', 'c2', 'c3']), deltas: { ...emptyDeltas(), regressions: o.regressions ?? [] } }),
+      ).split('\n');
+      return `${lines[1].split(' ')[1]} ${lines[3].split(' — ')[0]}`;
+    };
+
+    it.each([
+      [{ unscored: 0 }, '🟢 **All cases passed**'],
+      [{ unscored: 0, limit: 0 }, '🟢 **All cases passed**'],
+      [{ unscored: 2 }, '🟠 **No regressions, but 2 case(s) could not be scored**'],
+      [{ unscored: 2, limit: 2 }, '🟠 **No regressions, but 2 case(s) could not be scored**'],
+      [{ unscored: 2, limit: 1 }, '🔴 **2 case(s) could not be scored (limit: 1)**'],
+      [{ unscored: 2, limit: 0 }, '🔴 **2 case(s) could not be scored (limit: 0)**'],
+      [{ unscored: 3, limit: 1 }, '🔴 **No case could be scored**'],
+      [{ unscored: 2, regressions: ['c3'] }, '🔴 **1 regression(s) detected**'],
+      [
+        { unscored: 2, limit: 1, regressions: ['c3'] },
+        '🔴 **1 regression(s) detected, and 2 case(s) could not be scored (limit: 1)**',
+      ],
+    ])('%j → %s', (input, expected) => {
+      expect(heading(input)).toBe(expected);
+    });
+  });
+
   it('marks sampled cases with the sample count', () => {
     const samples = [
       { score: 1, status: 'pass' },
@@ -227,6 +259,17 @@ describe('renderComment', () => {
     expect(out).toMatch(/`provider-network`: `c2`/);
     // Status icon for transient rows is 🟡, not 🔴.
     expect(out).toMatch(/\| 🟡 \| `c1` \| — \| — \| /);
+  });
+
+  it.each([
+    ['provider-auth', '🟠'],
+    ['evaluator-error', '🟠'],
+    ['timeout', '🟡'],
+  ] as const)('marks the row of a %s case with %s, never 🟢', (status, icon) => {
+    const run = makeRun([makeCase('c1', { status, score: Number.NaN }), makeCase('c2')]);
+    const out = renderComment(baseInput({ run, deltas: { ...emptyDeltas(), noScore: ['c1'] } }));
+    expect(out).toContain(`| ${icon} | \`c1\` | — |`);
+    expect(out).toContain('| 🟢 | `c2` |');
   });
 
   it('renders an evaluator-error badge with 🟠', () => {

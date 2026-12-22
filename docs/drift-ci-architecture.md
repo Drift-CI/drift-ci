@@ -4390,6 +4390,7 @@ storage:
 thresholds:
   regression: 0.10                 # Block CI if any case drops more than 10%
   alert: 0.20                      # Fire alert rule if any case drops more than 20%
+  # maxUnscored: 0                 # Fail the run if more cases than this can't be scored (no limit by default)
 
 baseline:
   source: branch                   # branch | main (see Section 6)

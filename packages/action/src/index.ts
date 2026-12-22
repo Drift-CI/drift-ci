@@ -5,6 +5,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { isMissingAtRevision } from './git-errors.js';
+import { parseMaxUnscored, parseThreshold } from './inputs.js';
 
 import {
   runAction,
@@ -16,7 +17,7 @@ import {
 import { buildGitContext } from './git-context.js';
 import type { CommentApi, PrContext } from './comment.js';
 
-/* c8 ignore start -- thin @actions/core glue; exercised by the end-to-end action workflow, not by unit tests. */
+/* c8 ignore start -- thin @actions/core glue; exercised by the end-to-end action workflow. Unit tests cover only the numeric inputs and error reporting. */
 function readInputs(
   prContext: PrContext | undefined,
   isFork: boolean,
@@ -24,8 +25,8 @@ function readInputs(
   baseRef: string | undefined,
 ): RunActionInputs {
   const runnerTemp = process.env.RUNNER_TEMP ?? process.env.TMPDIR ?? process.env.TEMP ?? '/tmp';
-  const thresholdRaw = core.getInput('threshold');
-  const threshold = thresholdRaw ? Number.parseFloat(thresholdRaw) : undefined;
+  const threshold = parseThreshold(core.getInput('threshold'));
+  const maxUnscored = parseMaxUnscored(core.getInput('max-unscored'));
   const baselineSourceRaw = (core.getInput('baseline-source') || 'branch') as string;
   const baselineSource: 'branch' | 'main' =
     baselineSourceRaw === 'main' ? 'main' : 'branch';
@@ -36,6 +37,7 @@ function readInputs(
     apiKey: core.getInput('api-key') || undefined,
     model: core.getInput('model') || undefined,
     threshold,
+    maxUnscored,
     baselineSource,
     baselineDir: '.drift/baseline',
     failOnRegression: core.getBooleanInput('fail-on-regression'),
@@ -201,17 +203,19 @@ const writers: RunActionWriters = {
   setFailed: (msg) => core.setFailed(msg),
 };
 
-const { prContext, isFork, forkHeadRef, baseRef } = detectPrContext();
-const deps: RunActionDeps = {
-  commentApi: buildCommentApi(),
-  gitOps: buildGitOps(),
-  getIDToken: (aud) => core.getIDToken(aud),
-};
+// Everything runs inside main(), so a bad input is reported as a failed check, not a stack trace.
+async function main(): Promise<void> {
+  const { prContext, isFork, forkHeadRef, baseRef } = detectPrContext();
+  const deps: RunActionDeps = {
+    commentApi: buildCommentApi(),
+    gitOps: buildGitOps(),
+    getIDToken: (aud) => core.getIDToken(aud),
+  };
+  await runAction(readInputs(prContext, isFork, forkHeadRef, baseRef), writers, deps);
+}
 
-runAction(readInputs(prContext, isFork, forkHeadRef, baseRef), writers, deps).catch(
-  (err: unknown) => {
-    core.setFailed(err instanceof Error ? err.message : String(err));
-    process.exit(1);
-  },
-);
+main().catch((err: unknown) => {
+  core.setFailed(err instanceof Error ? err.message : String(err));
+  process.exit(1);
+});
 /* c8 ignore stop */

@@ -17,5 +17,8 @@ describe('action.yml', () => {
       expect(typeof input.description, `inputs.${name}.description`).toBe('string');
     }
     expect(manifest.inputs['dashboard-token'].description).toContain('id-token: write');
+    // No default: an empty value must mean "use the config", not a limit.
+    expect(manifest.inputs['max-unscored']).toMatchObject({ required: false });
+    expect(manifest.inputs['max-unscored'].default).toBeUndefined();
   });
 });
