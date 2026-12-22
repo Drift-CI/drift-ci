@@ -68,7 +68,8 @@ describe('checkUnscored', () => {
     });
   });
 
-  it('fails when nothing was scored, however high the limit', () => {
+  it('fails when nothing was scored, with no limit or a high one', () => {
+    expect(checkUnscored(run(['provider-auth', 'provider-auth']))?.fails).toBe(true);
     const report = checkUnscored(run(['provider-auth', 'provider-auth']), 10);
     expect(report).toEqual({
       message: 'drift-ci: no case could be scored (0 of 2), so nothing was tested. First error: boom',
@@ -80,6 +81,8 @@ describe('checkUnscored', () => {
     const report = checkUnscored(run(['pass', ...Array.from({ length: 12 }, () => 'timeout' as const)]));
     expect(report?.message).toContain('c2, c3, c4, c5, c6, c7, c8, c9, c10, c11 and 2 more.');
     expect(report?.message).not.toContain('c12');
+    const ten = checkUnscored(run(['pass', ...Array.from({ length: 10 }, () => 'timeout' as const)]));
+    expect(ten?.message).toContain('c10, c11.');
   });
 
   it('puts a long error on one line and cuts it, and leaves the sentence out when there is no error', () => {
@@ -91,5 +94,15 @@ describe('checkUnscored', () => {
     expect(checkUnscored(run(['pass', 'timeout'], null))?.message).toBe(
       'drift-ci: 1 of 2 cases could not be scored: c2.',
     );
+  });
+
+  it('keeps an error of exactly 300 characters whole', () => {
+    expect(checkUnscored(run(['pass', 'timeout'], 'x'.repeat(300)))?.message.endsWith('x')).toBe(true);
+  });
+
+  it('takes the first error from whichever unscored case has one', () => {
+    const r = run(['pass', 'timeout', 'evaluator-error']);
+    delete r.cases[1].error;
+    expect(checkUnscored(r)?.message).toContain('First error: boom');
   });
 });
