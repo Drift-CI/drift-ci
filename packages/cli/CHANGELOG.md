@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.2](https://github.com/Drift-CI/drift-ci/compare/cli-v1.9.1...cli-v1.9.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **core:** fail runs where no case could be scored ([#239](https://github.com/Drift-CI/drift-ci/issues/239)) ([53a657f](https://github.com/Drift-CI/drift-ci/commit/53a657f57fba1d9f67e8097cdf44960ee072d42a))
+* **deps:** clear security advisories and update openai, vite, vitest, turbo ([#235](https://github.com/Drift-CI/drift-ci/issues/235)) ([e6692b6](https://github.com/Drift-CI/drift-ci/commit/e6692b6b9759532b31a843fc9420a87faaca5605))
+
 ## [1.9.1](https://github.com/Drift-CI/drift-ci/compare/cli-v1.9.0...cli-v1.9.1) (2026-11-25)
 
 
