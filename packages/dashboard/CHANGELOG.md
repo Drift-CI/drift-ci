@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.10](https://github.com/Drift-CI/drift-ci/compare/dashboard-v1.2.9...dashboard-v1.2.10) (2026-12-22)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @drift-ci/core bumped to 1.12.0
+
 ## [1.2.9](https://github.com/Drift-CI/drift-ci/compare/dashboard-v1.2.8...dashboard-v1.2.9) (2026-12-22)
 
 
