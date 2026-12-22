@@ -227,7 +227,8 @@ budget.
     account with no credit. Nothing was tested, so a green check would be
     misleading.
   - More cases than `max-unscored` couldn't be scored.
-  - An input or the config isn't valid.
+  - The config or the suite isn't valid, or an input such as `threshold`
+    isn't.
 
 By default the step passes, with a warning that names the cases, when only
 **some** cases can't be scored, for example because the judge model was

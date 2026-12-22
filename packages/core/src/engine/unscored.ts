@@ -1,14 +1,24 @@
 import type { RunResult } from '../types/index.js';
+import { redactSecrets } from './redaction.js';
 
 const MAX_IDS = 10;
 const MAX_ERROR_CHARS = 300;
 
+/**
+ * A provider's error as one line that's safe in a CI log. It can quote the API key (Node does when a
+ * key has a line break in it), and GitHub Actions runs `##[command]` found anywhere in a line.
+ */
+function printable(error: string): string {
+  return redactSecrets(error)
+    .text.replace(/"[^"]*" is an invalid header value/g, '"[REDACTED]" is an invalid header value')
+    .replace(/\s+/g, ' ')
+    .replaceAll('##[', '# #[')
+    .trim();
+}
+
 /** " First error: …" on one line, or '' when no unscored case recorded an error. */
 function firstError(run: RunResult): string {
-  const error = run.cases
-    .find((c) => c.status !== 'pass' && c.error)
-    ?.error?.replace(/\s+/g, ' ')
-    .trim();
+  const error = printable(run.cases.find((c) => c.status !== 'pass' && c.error)?.error ?? '');
   if (!error) return '';
   return ` First error: ${error.length > MAX_ERROR_CHARS ? `${error.slice(0, MAX_ERROR_CHARS)}…` : error}`;
 }

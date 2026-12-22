@@ -267,10 +267,10 @@ Copy-ready suites for chatbots, RAG, classification and tool calling are in [exa
 | Code | Meaning |
 |---|---|
 | `0` | No regressions |
-| `1` | At least one case regressed past the threshold |
+| `1` | At least one case regressed past the threshold. Also used for errors such as an invalid config, with the reason on stderr |
 | `2` | Nothing reliable to report: the run was aborted because too many provider calls failed (rate limits, timeouts), no case could be scored at all (for example a bad API key or no credit), or more cases than your limit couldn't be scored. Not a regression. |
 
-If both `1` and `2` apply, the CLI exits with `1`. The GitHub Action's step exits with `1` for any failure, and its message says which kind it was.
+If a case regressed and more cases than your limit couldn't be scored, the CLI exits with `1`. An aborted run always exits with `2`, because it isn't compared with the baselines. The GitHub Action's step exits with `1` for any failure, and its message says which kind it was.
 
 There's no limit by default: if only some cases can't be scored, the run passes with a warning that names them. To fail it instead, set a limit in `.drift/config.yaml` (CLI 1.10.0, Action 1.12.0 or later; older versions ignore it):
 

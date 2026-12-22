@@ -96,6 +96,20 @@ describe('checkUnscored', () => {
     );
   });
 
+  it.each([
+    ['a known key format', `bad key sk-ant-${'a'.repeat(20)}`, 'bad key [REDACTED:anthropic-key]'],
+    [
+      'a key pasted with a line break, which Node quotes in its error',
+      'Headers.append: "Bearer sk-FAKE\nkeytail" is an invalid header value.',
+      'Headers.append: "[REDACTED]" is an invalid header value.',
+    ],
+    ['text GitHub Actions would run as a command', '404 ##[set-output name=x]y', '404 # #[set-output name=x]y'],
+  ])('does not print %s', (_what, error, printed) => {
+    expect(checkUnscored(run(['pass', 'timeout'], error))?.message).toBe(
+      `drift-ci: 1 of 2 cases could not be scored: c2. First error: ${printed}`,
+    );
+  });
+
   it('keeps an error of exactly 300 characters whole', () => {
     expect(checkUnscored(run(['pass', 'timeout'], 'x'.repeat(300)))?.message.endsWith('x')).toBe(true);
   });
