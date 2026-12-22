@@ -50,6 +50,8 @@ const StorageConfigSchema = z.object({
 const ThresholdsSchema = z.object({
   regression: z.number().min(0).max(1).default(0.1),
   alert: z.number().min(0).max(1).default(0.2),
+  /** Fail a run in which more cases than this couldn't be scored. No limit when omitted. */
+  maxUnscored: z.number().int().min(0).optional(),
 });
 
 const RedactPatternSchema = z.object({

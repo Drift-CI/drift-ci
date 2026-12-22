@@ -35,6 +35,8 @@ export interface RunSummary {
   regressions: number;
   avgScore: number;
   avgLatencyMs: number;
+  /** The limit on unscored cases this run was checked against, when one was set. Dashboards read it. */
+  maxUnscored?: number;
 }
 
 export interface RunResult {

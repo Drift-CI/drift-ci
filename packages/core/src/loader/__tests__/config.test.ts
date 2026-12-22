@@ -71,6 +71,17 @@ describe('parseConfig — version gate', () => {
     expect(res.config.suite).toBe('.drift/suite.yaml');
   });
 
+  it('reads thresholds.maxUnscored, which is unset by default', () => {
+    expect(parseConfig(configYaml()).config.thresholds.maxUnscored).toBeUndefined();
+    const res = parseConfig(configYaml('thresholds:\n  maxUnscored: 1\n'));
+    expect(res.config.thresholds).toEqual({ regression: 0.1, alert: 0.2, maxUnscored: 1 });
+    expect(parseConfig(configYaml('thresholds:\n  maxUnscored: 0\n')).config.thresholds.maxUnscored).toBe(0);
+  });
+
+  it.each(['-1', '1.5', '"1"', '10%'])('rejects thresholds.maxUnscored: %s', (value) => {
+    expect(() => parseConfig(configYaml(`thresholds:\n  maxUnscored: ${value}\n`))).toThrow(/maxUnscored/);
+  });
+
   it('validates provider name enum', () => {
     expect(() =>
       parseConfig('version: 1\nprovider:\n  name: mystery\n  model: m\n'),
