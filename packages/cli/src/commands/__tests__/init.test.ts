@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { load } from 'js-yaml';
+import { parseConfig } from '@drift-ci/core';
 
 import { executeInit } from '../init.js';
 
@@ -57,6 +58,15 @@ describe('executeInit', () => {
     expect(suite).toMatch(/id: example/);
     expect(suite).toMatch(/evaluators:/);
     expect(suite).toMatch(/- exact-match/);
+  });
+
+  it('mentions the unscored limit in the config, but leaves it off', () => {
+    const dir = join(workdir, '.drift');
+    executeInit(makeOpts(dir));
+    const cfg = readFileSync(join(dir, 'config.yaml'), 'utf8');
+    expect(parseConfig(cfg).config.thresholds).toEqual({ regression: 0.1, alert: 0.2 });
+    // Uncommenting the line must give a valid config.
+    expect(parseConfig(cfg.replace('# maxUnscored', 'maxUnscored')).config.thresholds.maxUnscored).toBe(0);
   });
 
   it('skips existing files by default', () => {

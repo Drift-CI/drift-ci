@@ -268,7 +268,14 @@ Copy-ready suites for chatbots, RAG, classification and tool calling are in [exa
 |---|---|
 | `0` | No regressions |
 | `1` | At least one case regressed past the threshold |
-| `2` | Nothing reliable to report: the run was aborted because too many provider calls failed (rate limits, timeouts), or no case could be scored at all (for example a bad API key or no credit). Not a regression. |
+| `2` | Nothing reliable to report: the run was aborted because too many provider calls failed (rate limits, timeouts), no case could be scored at all (for example a bad API key or no credit), or more cases than your limit couldn't be scored. Not a regression. |
+
+There's no limit by default: if only some cases can't be scored, the run passes with a warning that names them. To fail it instead, set a limit in `.drift/config.yaml` (CLI 1.10.0, Action 1.12.0 or later; older versions ignore it):
+
+```yaml
+thresholds:
+  maxUnscored: 0   # every case must be scored
+```
 
 ### Accepting changes
 

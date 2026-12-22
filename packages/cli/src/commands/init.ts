@@ -20,6 +20,7 @@ storage:
 thresholds:
   regression: 0.10
   alert: 0.20
+  # maxUnscored: 0  # fail the run if more cases than this can't be scored
 
 baseline:
   source: branch
