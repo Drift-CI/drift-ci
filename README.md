@@ -99,7 +99,7 @@ A gate that fails at random gets switched off. drift-ci is built so that a red c
 
 - **Repeated sampling.** Run each case several times and drift-ci scores the median, so a single odd answer can't fail the build.
 - **Outages aren't regressions.** Rate limits, timeouts and network errors get their own statuses. If too many cases fail that way, the run aborts with exit code `2`, which your CI can tell apart from a real regression.
-- **Broken scorers aren't regressions.** If an evaluator can't produce a score, the case is reported as unscored rather than failed. If no case can be scored, the run fails, because nothing was tested.
+- **Broken scorers aren't regressions.** If an evaluator can't produce a score, the case is reported as unscored rather than failed. If no case can be scored, the run fails, because nothing was tested. You can also [set a limit](#exit-codes) on how many may go unscored.
 - **Judge changes are flagged, not failed.** Swapping the LLM judge's model raises a "stale judge" warning instead of a wave of false regressions.
 
 ### It can grade fuzzy output
@@ -269,6 +269,8 @@ Copy-ready suites for chatbots, RAG, classification and tool calling are in [exa
 | `0` | No regressions |
 | `1` | At least one case regressed past the threshold |
 | `2` | Nothing reliable to report: the run was aborted because too many provider calls failed (rate limits, timeouts), no case could be scored at all (for example a bad API key or no credit), or more cases than your limit couldn't be scored. Not a regression. |
+
+If both `1` and `2` apply, the CLI exits with `1`. The GitHub Action's step exits with `1` for any failure, and its message says which kind it was.
 
 There's no limit by default: if only some cases can't be scored, the run passes with a warning that names them. To fail it instead, set a limit in `.drift/config.yaml` (CLI 1.10.0, Action 1.12.0 or later; older versions ignore it):
 

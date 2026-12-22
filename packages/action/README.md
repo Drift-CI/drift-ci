@@ -217,17 +217,17 @@ budget.
 ## Exit codes
 
 - `0` — clean run, or intentionally skipped (fork without key).
-- `1` — one or more cases regressed beyond `threshold`. Controlled by
-  `fail-on-regression`.
-- `2` — transient provider failures exceeded the circuit-breaker
-  threshold (`max(3, 20%)` of cases). This is the
-  `RUN_ABORTED_TRANSIENT` state from the core engine — a signal that
-  the upstream provider is degraded, not a behaviour regression.
-
-The step also fails, whatever `fail-on-regression` says, when **no case could
-be scored** (for example a bad API key or an account with no credit): nothing
-was tested, so a green check would be misleading. The message names the first
-error.
+- `1` — the step failed, and its error message says why:
+  - One or more cases regressed beyond `threshold`. Controlled by
+    `fail-on-regression`; the reasons below fail the step whatever it says.
+  - The run was aborted because too many provider calls failed
+    (`max(3, 20%)` of cases). The provider is having problems; it doesn't
+    mean your prompts got worse.
+  - **No case could be scored**, for example because of a bad API key or an
+    account with no credit. Nothing was tested, so a green check would be
+    misleading.
+  - More cases than `max-unscored` couldn't be scored.
+  - An input or the config isn't valid.
 
 By default the step passes, with a warning that names the cases, when only
 **some** cases can't be scored, for example because the judge model was
@@ -245,8 +245,8 @@ need version 1.12.0 or later; older versions ignore them.
 - **The `mock` provider is disabled.** Production builds refuse to
   instantiate it (`DRIFT_ENABLE_MOCK_PROVIDER` is never set inside the
   action).
-- **Transient provider errors are not regressions.** See the exit-code
-  table above.
+- **Transient provider errors are not regressions.** See the exit
+  codes above.
 
 ## Development
 
