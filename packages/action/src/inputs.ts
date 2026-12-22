@@ -6,7 +6,8 @@ export function parseThreshold(raw: string): number | undefined {
   const value = raw.trim();
   if (value === '') return undefined;
   const n = Number(value);
-  if (!(n >= 0 && n <= 1)) {
+  // Number reads 0x1 as 1, and parseFloat reads 10% as 10. They agree only on a decimal number.
+  if (n !== Number.parseFloat(value) || n < 0 || n > 1) {
     throw new Error(`threshold must be a number from 0 to 1; got "${raw}"`);
   }
   return n;

@@ -17,7 +17,7 @@ import {
 import { buildGitContext } from './git-context.js';
 import type { CommentApi, PrContext } from './comment.js';
 
-/* c8 ignore start -- thin @actions/core glue; exercised by the end-to-end action workflow, not by unit tests. */
+/* c8 ignore start -- thin @actions/core glue; exercised by the end-to-end action workflow. Unit tests cover only the numeric inputs and error reporting. */
 function readInputs(
   prContext: PrContext | undefined,
   isFork: boolean,

@@ -16,8 +16,8 @@ describe('parseThreshold', () => {
     expect(parseThreshold(raw)).toBeUndefined();
   });
 
-  // Number.parseFloat accepted all of these, and each one switched the regression check off or changed it.
-  it.each(['10%', '10', '1.01', '-0.1', 'abc', '0,1', '0.1 or so', 'NaN', 'Infinity'])('rejects %j', (raw) => {
+  // Number.parseFloat accepted all of these, and most of them switched the regression check off.
+  it.each(['10%', '10', '1.01', '-0.1', 'abc', '0,1', '0.1 or so', 'NaN', 'Infinity', '0x1'])('rejects %j', (raw) => {
     expect(() => parseThreshold(raw)).toThrow(`threshold must be a number from 0 to 1; got "${raw}"`);
   });
 });
