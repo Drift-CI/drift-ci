@@ -44,6 +44,8 @@ export interface RunActionInputs {
   apiKey?: string;
   model?: string;
   threshold?: number;
+  /** Overrides `thresholds.maxUnscored`: fail when more cases than this couldn't be scored. */
+  maxUnscored?: number;
   baselineSource: 'branch' | 'main';
   baselineDir: string;
   failOnRegression: boolean;

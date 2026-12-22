@@ -25,6 +25,9 @@ inputs:
   threshold:
     description: Regression threshold (0.0–1.0). Overrides config.thresholds.regression.
     required: false
+  max-unscored:
+    description: Fail the action when more cases than this can't be scored, whatever fail-on-regression says. Overrides config.thresholds.maxUnscored. No limit when neither is set.
+    required: false
   baseline-source:
     description: Where to load baselines from — `branch` (PR head, default) or `main` (origin/main).
     default: branch
