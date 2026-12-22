@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 import {
+  checkUnscored,
   computeDeltas,
   createEvaluatorChain,
   createProvider,
@@ -12,7 +13,6 @@ import {
   loadConfigFromFile,
   loadSuiteFromFile,
   MemoryStorage,
-  nothingScoredMessage,
   buildIngestContext,
   renderJUnitXml,
   Runner,
@@ -148,6 +148,7 @@ export async function runAction(
 
   const regressionThreshold =
     inputs.threshold ?? loaded.config.thresholds.regression;
+  const maxUnscored = inputs.maxUnscored ?? loaded.config.thresholds.maxUnscored;
 
   const needsJudge = suiteNeedsJudge(suite);
   const judgeProvider = needsJudge
@@ -176,7 +177,8 @@ export async function runAction(
   });
 
   writers.info(
-    `drift-ci: running ${suite.cases.length} case(s) against ${provider.name} (threshold=${regressionThreshold})`,
+    `drift-ci: running ${suite.cases.length} case(s) against ${provider.name} ` +
+      `(threshold=${regressionThreshold}, max unscored=${maxUnscored ?? 'no limit'})`,
   );
   let run: RunResult;
   try {
@@ -208,6 +210,7 @@ export async function runAction(
     judgeHash,
   });
   run.summary.regressions = deltas.regressions.length;
+  if (maxUnscored !== undefined) run.summary.maxUnscored = maxUnscored;
 
   const junitPath = resolve(inputs.runnerTemp, 'drift-junit.xml');
   mkdirSync(dirname(junitPath), { recursive: true });
@@ -279,9 +282,10 @@ export async function runAction(
     );
   }
 
-  // Not a regression, so it fails whatever fail-on-regression says, like an aborted run.
-  const nothingScored = nothingScoredMessage(run);
-  if (nothingScored) writers.setFailed(nothingScored);
+  // Unscored cases aren't regressions, so this ignores fail-on-regression, like an aborted run.
+  const unscored = checkUnscored(run, maxUnscored);
+  if (unscored?.fails) writers.setFailed(unscored.message);
+  else if (unscored) writers.warning(unscored.message);
 
   return {
     regressionCount: deltas.regressions.length,
