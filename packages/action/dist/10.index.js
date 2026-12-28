@@ -1,9 +1,9 @@
-export const id = 211;
-export const ids = [211];
-export const modules = {
+export const __webpack_esm_id__ = 10;
+export const __webpack_esm_ids__ = [10];
+export const __webpack_esm_modules__ = {
 
-/***/ 2847:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 2842
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -72,10 +72,10 @@ function req(url, opts = {}) {
 exports.req = req;
 //# sourceMappingURL=helpers.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 16574:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 76907
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -109,7 +109,7 @@ exports.Agent = void 0;
 const net = __importStar(__webpack_require__(69278));
 const http = __importStar(__webpack_require__(58611));
 const https_1 = __webpack_require__(65692);
-__exportStar(__webpack_require__(2847), exports);
+__exportStar(__webpack_require__(2842), exports);
 const INTERNAL = Symbol('AgentBaseInternalState');
 class Agent extends http.Agent {
     constructor(opts) {
@@ -256,10 +256,10 @@ class Agent extends http.Agent {
 exports.Agent = Agent;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 58035:
-/***/ ((module, exports, __webpack_require__) => {
+/***/ 32712
+(module, exports, __webpack_require__) {
 
 /* eslint-env browser */
 
@@ -518,7 +518,7 @@ function localstorage() {
 	}
 }
 
-module.exports = __webpack_require__(94350)(exports);
+module.exports = __webpack_require__(20215)(exports);
 
 const {formatters} = module.exports;
 
@@ -535,10 +535,10 @@ formatters.j = function (v) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 94350:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 20215
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 /**
@@ -553,7 +553,7 @@ function setup(env) {
 	createDebug.disable = disable;
 	createDebug.enable = enable;
 	createDebug.enabled = enabled;
-	createDebug.humanize = __webpack_require__(32815);
+	createDebug.humanize = __webpack_require__(96728);
 	createDebug.destroy = destroy;
 
 	Object.keys(env).forEach(key => {
@@ -834,10 +834,10 @@ function setup(env) {
 module.exports = setup;
 
 
-/***/ }),
+/***/ },
 
-/***/ 42111:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 65756
+(module, __unused_webpack_exports, __webpack_require__) {
 
 /**
  * Detect Electron renderer / nwjs process, which is node, but we should
@@ -845,16 +845,16 @@ module.exports = setup;
  */
 
 if (typeof process === 'undefined' || process.type === 'renderer' || process.browser === true || process.__nwjs) {
-	module.exports = __webpack_require__(58035);
+	module.exports = __webpack_require__(32712);
 } else {
-	module.exports = __webpack_require__(66319);
+	module.exports = __webpack_require__(91978);
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 66319:
-/***/ ((module, exports, __webpack_require__) => {
+/***/ 91978
+(module, exports, __webpack_require__) {
 
 /**
  * Module dependencies.
@@ -887,7 +887,7 @@ exports.colors = [6, 2, 3, 4, 5, 1];
 try {
 	// Optional dependency (as in, doesn't need to be installed, NOT like optionalDependencies in package.json)
 	// eslint-disable-next-line import/no-extraneous-dependencies
-	const supportsColor = __webpack_require__(87883);
+	const supportsColor = __webpack_require__(74652);
 
 	if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2) {
 		exports.colors = [
@@ -1095,7 +1095,7 @@ function init(debug) {
 	}
 }
 
-module.exports = __webpack_require__(94350)(exports);
+module.exports = __webpack_require__(20215)(exports);
 
 const {formatters} = module.exports;
 
@@ -1121,10 +1121,10 @@ formatters.O = function (v) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 77211:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 65010
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -1158,10 +1158,10 @@ exports.HttpsProxyAgent = void 0;
 const net = __importStar(__webpack_require__(69278));
 const tls = __importStar(__webpack_require__(64756));
 const assert_1 = __importDefault(__webpack_require__(42613));
-const debug_1 = __importDefault(__webpack_require__(42111));
-const agent_base_1 = __webpack_require__(16574);
+const debug_1 = __importDefault(__webpack_require__(65756));
+const agent_base_1 = __webpack_require__(76907);
 const url_1 = __webpack_require__(87016);
-const parse_proxy_response_1 = __webpack_require__(11561);
+const parse_proxy_response_1 = __webpack_require__(95194);
 const debug = (0, debug_1.default)('https-proxy-agent');
 const setServernameFromNonIpHost = (options) => {
     if (options.servername === undefined &&
@@ -1307,10 +1307,10 @@ function omit(obj, ...keys) {
 }
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 11561:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 95194
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __importDefault = (this && this.__importDefault) || function (mod) {
@@ -1318,7 +1318,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.parseProxyResponse = void 0;
-const debug_1 = __importDefault(__webpack_require__(42111));
+const debug_1 = __importDefault(__webpack_require__(65756));
 const debug = (0, debug_1.default)('https-proxy-agent:parse-proxy-response');
 function parseProxyResponse(socket) {
     return new Promise((resolve, reject) => {
@@ -1414,10 +1414,10 @@ function parseProxyResponse(socket) {
 exports.parseProxyResponse = parseProxyResponse;
 //# sourceMappingURL=parse-proxy-response.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 32815:
-/***/ ((module) => {
+/***/ 96728
+(module) {
 
 /**
  * Helpers.
@@ -1583,14 +1583,14 @@ function plural(ms, msAbs, n, name) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 87883:
-/***/ ((module) => {
+/***/ 74652
+(module) {
 
 module.exports = eval("require")("supports-color");
 
 
-/***/ })
+/***/ }
 
 };

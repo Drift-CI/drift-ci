@@ -1,18 +1,18 @@
-export const id = 48;
-export const ids = [48];
-export const modules = {
+export const __webpack_esm_id__ = 467;
+export const __webpack_esm_ids__ = [467];
+export const __webpack_esm_modules__ = {
 
-/***/ 82048:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 13467
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var propertyProvider = __webpack_require__(32178);
+var propertyProvider = __webpack_require__(74409);
 var url = __webpack_require__(87016);
 var buffer = __webpack_require__(20181);
 var http = __webpack_require__(58611);
-var nodeConfigProvider = __webpack_require__(28787);
-var urlParser = __webpack_require__(35388);
+var nodeConfigProvider = __webpack_require__(24828);
+var urlParser = __webpack_require__(28847);
 
 function httpRequest(options) {
     return new Promise((resolve, reject) => {
@@ -379,6 +379,6 @@ exports.httpRequest = httpRequest;
 exports.providerConfigFromInit = providerConfigFromInit;
 
 
-/***/ })
+/***/ }
 
 };

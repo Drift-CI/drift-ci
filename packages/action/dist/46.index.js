@@ -1,52 +1,43 @@
-export const id = 62;
-export const ids = [62];
-export const modules = {
+export const __webpack_esm_id__ = 46;
+export const __webpack_esm_ids__ = [46];
+export const __webpack_esm_modules__ = {
 
-/***/ 51062:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 19046
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
-// ESM COMPAT FLAG
-__webpack_require__.r(__webpack_exports__);
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
-  BashSession: () => (/* binding */ BashSession),
   betaAgentToolset20260401: () => (/* binding */ betaAgentToolset20260401),
-  betaBashTool: () => (/* binding */ betaBashTool),
-  betaEditTool: () => (/* binding */ betaEditTool),
-  betaGlobTool: () => (/* binding */ betaGlobTool),
-  betaGrepTool: () => (/* binding */ betaGrepTool),
-  betaReadTool: () => (/* binding */ betaReadTool),
-  betaWriteTool: () => (/* binding */ betaWriteTool),
-  extractSkillArchive: () => (/* reexport */ extractSkillArchive),
-  resolvePath: () => (/* binding */ resolvePath),
-  resolveSkillVersion: () => (/* reexport */ resolveSkillVersion),
   setupSkills: () => (/* reexport */ setupSkills)
 });
 
+// UNUSED EXPORTS: BashSession, betaBashTool, betaEditTool, betaGlobTool, betaGrepTool, betaReadTool, betaWriteTool, extractSkillArchive, resolvePath, resolveSkillVersion
+
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/internal/tslib.mjs
-var tslib = __webpack_require__(8507);
+var tslib = __webpack_require__(26252);
 // EXTERNAL MODULE: external "node:fs/promises"
-var promises_ = __webpack_require__(51455);
+var promises_ = __webpack_require__(58298);
 // EXTERNAL MODULE: external "node:fs"
-var external_node_fs_ = __webpack_require__(73024);
+var external_node_fs_ = __webpack_require__(9627);
 // EXTERNAL MODULE: external "node:path"
-var external_node_path_ = __webpack_require__(76760);
+var external_node_path_ = __webpack_require__(75663);
 // EXTERNAL MODULE: external "node:child_process"
-var external_node_child_process_ = __webpack_require__(31421);
+var external_node_child_process_ = __webpack_require__(86564);
 // EXTERNAL MODULE: external "node:crypto"
-var external_node_crypto_ = __webpack_require__(77598);
+var external_node_crypto_ = __webpack_require__(72561);
 // EXTERNAL MODULE: external "node:readline"
-var external_node_readline_ = __webpack_require__(80481);
+var external_node_readline_ = __webpack_require__(79182);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/core/error.mjs
-var error = __webpack_require__(26247);
+var error = __webpack_require__(99776);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/lib/tools/ToolError.mjs
-var ToolError = __webpack_require__(48571);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/index.mjs + 79 modules
-var sdk = __webpack_require__(41683);
+var ToolError = __webpack_require__(85626);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/index.mjs + 78 modules
+var sdk = __webpack_require__(47221);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/internal/utils.mjs + 1 modules
-var utils = __webpack_require__(75503);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/lib/transform-json-schema.mjs
+var utils = __webpack_require__(86382);
+;// ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/lib/transform-json-schema.mjs
+/* unused harmony import specifier */ var pop;
 
 // Supported string formats
 const SUPPORTED_STRING_FORMATS = new Set([
@@ -64,7 +55,7 @@ const SUPPORTED_STRING_FORMATS = new Set([
 function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
 }
-function transform_json_schema_transformJSONSchema(jsonSchema) {
+function transformJSONSchema(jsonSchema) {
     const workingCopy = deepClone(jsonSchema);
     return _transformJSONSchema(workingCopy);
 }
@@ -158,7 +149,9 @@ function _transformJSONSchema(jsonSchema) {
     return strictSchema;
 }
 //# sourceMappingURL=transform-json-schema.mjs.map
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/helpers/beta/json-schema.mjs
+;// ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/helpers/beta/json-schema.mjs
+/* unused harmony import specifier */ var AnthropicError;
+/* unused harmony import specifier */ var json_schema_transformJSONSchema;
 
 
 /**
@@ -194,7 +187,7 @@ function betaJSONSchemaOutputFormat(jsonSchema, options) {
     if (transform) {
         // todo: doing this is arguably necessary, but it does change the schema the user passed in
         // so I'm not sure how we should handle that
-        jsonSchema = transformJSONSchema(jsonSchema);
+        jsonSchema = json_schema_transformJSONSchema(jsonSchema);
     }
     return {
         type: 'json_schema',
@@ -213,8 +206,8 @@ function betaJSONSchemaOutputFormat(jsonSchema, options) {
 }
 //# sourceMappingURL=json-schema.mjs.map
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/internal/utils/promise.mjs
-var promise = __webpack_require__(57678);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/tools/agent-toolset/fs-util.mjs
+var promise = __webpack_require__(37449);
+;// ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/tools/agent-toolset/fs-util.mjs
 /**
  * Shared, Node-only filesystem helpers for the agent toolset's file tools:
  * path confinement (symlink-aware), an atomic write, and language-independent
@@ -367,14 +360,14 @@ function fsErrorMessage(err, file) {
 }
 //# sourceMappingURL=fs-util.mjs.map
 // EXTERNAL MODULE: external "node:util"
-var external_node_util_ = __webpack_require__(57975);
+var external_node_util_ = __webpack_require__(94472);
 // EXTERNAL MODULE: external "node:stream"
-var external_node_stream_ = __webpack_require__(57075);
+var external_node_stream_ = __webpack_require__(99068);
 // EXTERNAL MODULE: external "node:stream/promises"
-var external_node_stream_promises_ = __webpack_require__(46466);
+var external_node_stream_promises_ = __webpack_require__(89715);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/internal/utils/log.mjs
-var utils_log = __webpack_require__(46743);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/tools/agent-toolset/skills.mjs
+var utils_log = __webpack_require__(52972);
+;// ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/tools/agent-toolset/skills.mjs
 /**
  * Node-only skill plumbing for the agent toolset: downloading a session
  * agent's skills into the workdir and extracting the archives. Kept in its own
@@ -618,7 +611,7 @@ async function readHead(file, n) {
     }
 }
 //# sourceMappingURL=skills.mjs.map
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/tools/agent-toolset/node.mjs
+;// ../../node_modules/.pnpm/@anthropic-ai+sdk@0.104.2_zod@4.6.7/node_modules/@anthropic-ai/sdk/tools/agent-toolset/node.mjs
 /**
  * Node implementation of the `agent_toolset_20260401` tools — `bash`, `read`,
  * `write`, `edit`, `glob`, `grep` — plus the workdir/skills
@@ -1354,6 +1347,6 @@ async function findRg() {
 }
 //# sourceMappingURL=node.mjs.map
 
-/***/ })
+/***/ }
 
 };

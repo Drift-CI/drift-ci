@@ -1,18 +1,18 @@
-export const id = 348;
-export const ids = [348];
-export const modules = {
+export const __webpack_esm_id__ = 491;
+export const __webpack_esm_ids__ = [491];
+export const __webpack_esm_modules__ = {
 
-/***/ 82607:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 62712
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromTokenFile = void 0;
-const client_1 = __webpack_require__(12201);
-const property_provider_1 = __webpack_require__(32178);
-const shared_ini_file_loader_1 = __webpack_require__(76290);
+const client_1 = __webpack_require__(83584);
+const property_provider_1 = __webpack_require__(74409);
+const shared_ini_file_loader_1 = __webpack_require__(31247);
 const node_fs_1 = __webpack_require__(73024);
-const fromWebToken_1 = __webpack_require__(50645);
+const fromWebToken_1 = __webpack_require__(56296);
 const ENV_TOKEN_FILE = "AWS_WEB_IDENTITY_TOKEN_FILE";
 const ENV_ROLE_ARN = "AWS_ROLE_ARN";
 const ENV_ROLE_SESSION_NAME = "AWS_ROLE_SESSION_NAME";
@@ -41,10 +41,10 @@ const fromTokenFile = (init = {}) => async (awsIdentityProperties) => {
 exports.fromTokenFile = fromTokenFile;
 
 
-/***/ }),
+/***/ },
 
-/***/ 50645:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 56296
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -87,7 +87,7 @@ const fromWebToken = (init) => async (awsIdentityProperties) => {
     const { roleArn, roleSessionName, webIdentityToken, providerId, policyArns, policy, durationSeconds } = init;
     let { roleAssumerWithWebIdentity } = init;
     if (!roleAssumerWithWebIdentity) {
-        const { getDefaultRoleAssumerWithWebIdentity } = await Promise.resolve().then(() => __importStar(__webpack_require__(89643)));
+        const { getDefaultRoleAssumerWithWebIdentity } = await Promise.resolve().then(() => __importStar(__webpack_require__(15888)));
         roleAssumerWithWebIdentity = getDefaultRoleAssumerWithWebIdentity({
             ...init.clientConfig,
             credentialProviderLogger: init.logger,
@@ -110,15 +110,15 @@ const fromWebToken = (init) => async (awsIdentityProperties) => {
 exports.fromWebToken = fromWebToken;
 
 
-/***/ }),
+/***/ },
 
-/***/ 33348:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 54491
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var fromTokenFile = __webpack_require__(82607);
-var fromWebToken = __webpack_require__(50645);
+var fromTokenFile = __webpack_require__(62712);
+var fromWebToken = __webpack_require__(56296);
 
 
 
@@ -144,6 +144,6 @@ Object.keys(fromWebToken).forEach(function (k) {
 });
 
 
-/***/ })
+/***/ }
 
 };
