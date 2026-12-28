@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@vercel/ncc": "^0.45.0",
+    "@vercel/ncc": "^0.45.1",
     "@vitest/coverage-v8": "^5.1.2",
     "js-yaml": "^5.5.0",
     "rimraf": "^6.1.4",
