@@ -1,13 +1,13 @@
-export const id = 44;
-export const ids = [44];
-export const modules = {
+export const __webpack_esm_id__ = 919;
+export const __webpack_esm_ids__ = [919];
+export const __webpack_esm_modules__ = {
 
-/***/ 76044:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 76919
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var utilUtf8 = __webpack_require__(33565);
+var utilUtf8 = __webpack_require__(88508);
 
 class EventStreamSerde {
     marshaller;
@@ -274,6 +274,6 @@ class EventStreamSerde {
 exports.EventStreamSerde = EventStreamSerde;
 
 
-/***/ })
+/***/ }
 
 };

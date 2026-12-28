@@ -1,13 +1,13 @@
-export const id = 613;
-export const ids = [613,48,606,970,348];
-export const modules = {
+export const __webpack_esm_id__ = 350;
+export const __webpack_esm_ids__ = [173,350,467,491,677];
+export const __webpack_esm_modules__ = {
 
-/***/ 12930:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 27549
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var propertyProvider = __webpack_require__(32178);
+var propertyProvider = __webpack_require__(74409);
 
 function resolveLogins(logins) {
     return Promise.all(Object.keys(logins).reduce((arr, name) => {
@@ -28,7 +28,7 @@ function resolveLogins(logins) {
 function fromCognitoIdentity(parameters) {
     return async (awsIdentityProperties) => {
         parameters.logger?.debug("@aws-sdk/credential-provider-cognito-identity - fromCognitoIdentity");
-        const { GetCredentialsForIdentityCommand, CognitoIdentityClient } = await Promise.resolve().then(function () { return __webpack_require__(64747); });
+        const { GetCredentialsForIdentityCommand, CognitoIdentityClient } = await Promise.resolve().then(function () { return __webpack_require__(97790); });
         const fromConfigs = (property) => parameters.clientConfig?.[property] ??
             parameters.parentClientConfig?.[property] ??
             awsIdentityProperties?.callerClientConfig?.[property];
@@ -166,7 +166,7 @@ function fromCognitoIdentityPool({ accountId, cache = localStorage(), client, cl
         ? `aws:cognito-identity-credentials:${identityPoolId}:${userIdentifier}`
         : undefined;
     let provider = async (awsIdentityProperties) => {
-        const { GetIdCommand, CognitoIdentityClient } = await Promise.resolve().then(function () { return __webpack_require__(64747); });
+        const { GetIdCommand, CognitoIdentityClient } = await Promise.resolve().then(function () { return __webpack_require__(97790); });
         const fromConfigs = (property) => clientConfig?.[property] ??
             parentClientConfig?.[property] ??
             awsIdentityProperties?.callerClientConfig?.[property];
@@ -211,14 +211,14 @@ exports.fromCognitoIdentity = fromCognitoIdentity;
 exports.fromCognitoIdentityPool = fromCognitoIdentityPool;
 
 
-/***/ }),
+/***/ },
 
-/***/ 64747:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 97790
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var cognitoIdentity = __webpack_require__(40245);
+var cognitoIdentity = __webpack_require__(37548);
 
 
 
@@ -227,15 +227,15 @@ exports.GetCredentialsForIdentityCommand = cognitoIdentity.GetCredentialsForIden
 exports.GetIdCommand = cognitoIdentity.GetIdCommand;
 
 
-/***/ }),
+/***/ },
 
-/***/ 65806:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 27517
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.checkUrl = void 0;
-const property_provider_1 = __webpack_require__(32178);
+const property_provider_1 = __webpack_require__(74409);
 const LOOPBACK_CIDR_IPv4 = "127.0.0.0/8";
 const LOOPBACK_CIDR_IPv6 = "::1/128";
 const ECS_CONTAINER_HOST = "169.254.170.2";
@@ -280,22 +280,22 @@ const checkUrl = (url, logger) => {
 exports.checkUrl = checkUrl;
 
 
-/***/ }),
+/***/ },
 
-/***/ 99531:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 14208
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromHttp = void 0;
-const tslib_1 = __webpack_require__(51693);
-const client_1 = __webpack_require__(12201);
-const node_http_handler_1 = __webpack_require__(65192);
-const property_provider_1 = __webpack_require__(32178);
+const tslib_1 = __webpack_require__(70914);
+const client_1 = __webpack_require__(83584);
+const node_http_handler_1 = __webpack_require__(76597);
+const property_provider_1 = __webpack_require__(74409);
 const promises_1 = tslib_1.__importDefault(__webpack_require__(51455));
-const checkUrl_1 = __webpack_require__(65806);
-const requestHelpers_1 = __webpack_require__(86589);
-const retry_wrapper_1 = __webpack_require__(59647);
+const checkUrl_1 = __webpack_require__(27517);
+const requestHelpers_1 = __webpack_require__(66250);
+const retry_wrapper_1 = __webpack_require__(18346);
 const AWS_CONTAINER_CREDENTIALS_RELATIVE_URI = "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI";
 const DEFAULT_LINK_LOCAL_HOST = "http://169.254.170.2";
 const AWS_CONTAINER_CREDENTIALS_FULL_URI = "AWS_CONTAINER_CREDENTIALS_FULL_URI";
@@ -357,19 +357,19 @@ Set AWS_CONTAINER_CREDENTIALS_FULL_URI or AWS_CONTAINER_CREDENTIALS_RELATIVE_URI
 exports.fromHttp = fromHttp;
 
 
-/***/ }),
+/***/ },
 
-/***/ 86589:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 66250
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.createGetRequest = createGetRequest;
 exports.getCredentials = getCredentials;
-const property_provider_1 = __webpack_require__(32178);
-const protocol_http_1 = __webpack_require__(97470);
-const smithy_client_1 = __webpack_require__(57212);
-const util_stream_1 = __webpack_require__(11921);
+const property_provider_1 = __webpack_require__(74409);
+const protocol_http_1 = __webpack_require__(49141);
+const smithy_client_1 = __webpack_require__(27077);
+const util_stream_1 = __webpack_require__(13578);
 function createGetRequest(url) {
     return new protocol_http_1.HttpRequest({
         protocol: url.protocol,
@@ -417,10 +417,10 @@ async function getCredentials(response, logger) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 59647:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 18346
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -441,30 +441,30 @@ const retryWrapper = (toRetry, maxRetries, delayMs) => {
 exports.retryWrapper = retryWrapper;
 
 
-/***/ }),
+/***/ },
 
-/***/ 20606:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 47173
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromHttp = void 0;
-var fromHttp_1 = __webpack_require__(99531);
+var fromHttp_1 = __webpack_require__(14208);
 Object.defineProperty(exports, "fromHttp", ({ enumerable: true, get: function () { return fromHttp_1.fromHttp; } }));
 
 
-/***/ }),
+/***/ },
 
-/***/ 81970:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 90677
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var sharedIniFileLoader = __webpack_require__(76290);
-var propertyProvider = __webpack_require__(32178);
+var sharedIniFileLoader = __webpack_require__(31247);
+var propertyProvider = __webpack_require__(74409);
 var node_child_process = __webpack_require__(31421);
 var node_util = __webpack_require__(57975);
-var client = __webpack_require__(12201);
+var client = __webpack_require__(83584);
 
 const getValidatedProcessCredentials = (profileName, data, profiles) => {
     if (data.Version !== 1) {
@@ -539,19 +539,19 @@ const fromProcess = (init = {}) => async ({ callerClientConfig } = {}) => {
 exports.fromProcess = fromProcess;
 
 
-/***/ }),
+/***/ },
 
-/***/ 82607:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 62712
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromTokenFile = void 0;
-const client_1 = __webpack_require__(12201);
-const property_provider_1 = __webpack_require__(32178);
-const shared_ini_file_loader_1 = __webpack_require__(76290);
+const client_1 = __webpack_require__(83584);
+const property_provider_1 = __webpack_require__(74409);
+const shared_ini_file_loader_1 = __webpack_require__(31247);
 const node_fs_1 = __webpack_require__(73024);
-const fromWebToken_1 = __webpack_require__(50645);
+const fromWebToken_1 = __webpack_require__(56296);
 const ENV_TOKEN_FILE = "AWS_WEB_IDENTITY_TOKEN_FILE";
 const ENV_ROLE_ARN = "AWS_ROLE_ARN";
 const ENV_ROLE_SESSION_NAME = "AWS_ROLE_SESSION_NAME";
@@ -580,10 +580,10 @@ const fromTokenFile = (init = {}) => async (awsIdentityProperties) => {
 exports.fromTokenFile = fromTokenFile;
 
 
-/***/ }),
+/***/ },
 
-/***/ 50645:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 56296
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -626,7 +626,7 @@ const fromWebToken = (init) => async (awsIdentityProperties) => {
     const { roleArn, roleSessionName, webIdentityToken, providerId, policyArns, policy, durationSeconds } = init;
     let { roleAssumerWithWebIdentity } = init;
     if (!roleAssumerWithWebIdentity) {
-        const { getDefaultRoleAssumerWithWebIdentity } = await Promise.resolve().then(() => __importStar(__webpack_require__(89643)));
+        const { getDefaultRoleAssumerWithWebIdentity } = await Promise.resolve().then(() => __importStar(__webpack_require__(15888)));
         roleAssumerWithWebIdentity = getDefaultRoleAssumerWithWebIdentity({
             ...init.clientConfig,
             credentialProviderLogger: init.logger,
@@ -649,15 +649,15 @@ const fromWebToken = (init) => async (awsIdentityProperties) => {
 exports.fromWebToken = fromWebToken;
 
 
-/***/ }),
+/***/ },
 
-/***/ 33348:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 54491
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var fromTokenFile = __webpack_require__(82607);
-var fromWebToken = __webpack_require__(50645);
+var fromTokenFile = __webpack_require__(62712);
+var fromWebToken = __webpack_require__(56296);
 
 
 
@@ -683,15 +683,15 @@ Object.keys(fromWebToken).forEach(function (k) {
 });
 
 
-/***/ }),
+/***/ },
 
-/***/ 68139:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 63128
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.propertyProviderChain = exports.createCredentialChain = void 0;
-const property_provider_1 = __webpack_require__(32178);
+const property_provider_1 = __webpack_require__(74409);
 const createCredentialChain = (...credentialProviders) => {
     let expireAfter = -1;
     const baseFunction = async (awsIdentityProperties) => {
@@ -735,45 +735,45 @@ const propertyProviderChain = (...providers) => async (awsIdentityProperties) =>
 exports.propertyProviderChain = propertyProviderChain;
 
 
-/***/ }),
+/***/ },
 
-/***/ 66800:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 3115
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromCognitoIdentity = void 0;
-const credential_provider_cognito_identity_1 = __webpack_require__(12930);
+const credential_provider_cognito_identity_1 = __webpack_require__(27549);
 const fromCognitoIdentity = (options) => (0, credential_provider_cognito_identity_1.fromCognitoIdentity)({
     ...options,
 });
 exports.fromCognitoIdentity = fromCognitoIdentity;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6554:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 71205
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromCognitoIdentityPool = void 0;
-const credential_provider_cognito_identity_1 = __webpack_require__(12930);
+const credential_provider_cognito_identity_1 = __webpack_require__(27549);
 const fromCognitoIdentityPool = (options) => (0, credential_provider_cognito_identity_1.fromCognitoIdentityPool)({
     ...options,
 });
 exports.fromCognitoIdentityPool = fromCognitoIdentityPool;
 
 
-/***/ }),
+/***/ },
 
-/***/ 96211:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 13120
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromContainerMetadata = void 0;
-const credential_provider_imds_1 = __webpack_require__(82048);
+const credential_provider_imds_1 = __webpack_require__(13467);
 const fromContainerMetadata = (init) => {
     init?.logger?.debug("@smithy/credential-provider-imds", "fromContainerMetadata");
     return (0, credential_provider_imds_1.fromContainerMetadata)(init);
@@ -781,44 +781,44 @@ const fromContainerMetadata = (init) => {
 exports.fromContainerMetadata = fromContainerMetadata;
 
 
-/***/ }),
+/***/ },
 
-/***/ 91126:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 20521
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromEnv = void 0;
-const credential_provider_env_1 = __webpack_require__(30346);
+const credential_provider_env_1 = __webpack_require__(78001);
 const fromEnv = (init) => (0, credential_provider_env_1.fromEnv)(init);
 exports.fromEnv = fromEnv;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6195:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 98520
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromIni = void 0;
-const credential_provider_ini_1 = __webpack_require__(86668);
+const credential_provider_ini_1 = __webpack_require__(80851);
 const fromIni = (init = {}) => (0, credential_provider_ini_1.fromIni)({
     ...init,
 });
 exports.fromIni = fromIni;
 
 
-/***/ }),
+/***/ },
 
-/***/ 2943:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 3894
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromInstanceMetadata = void 0;
-const client_1 = __webpack_require__(12201);
-const credential_provider_imds_1 = __webpack_require__(82048);
+const client_1 = __webpack_require__(83584);
+const credential_provider_imds_1 = __webpack_require__(13467);
 const fromInstanceMetadata = (init) => {
     init?.logger?.debug("@smithy/credential-provider-imds", "fromInstanceMetadata");
     return async () => (0, credential_provider_imds_1.fromInstanceMetadata)(init)().then((creds) => (0, client_1.setCredentialFeature)(creds, "CREDENTIALS_IMDS", "0"));
@@ -826,68 +826,68 @@ const fromInstanceMetadata = (init) => {
 exports.fromInstanceMetadata = fromInstanceMetadata;
 
 
-/***/ }),
+/***/ },
 
-/***/ 82484:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 89081
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromLoginCredentials = void 0;
-const credential_provider_login_1 = __webpack_require__(9014);
+const credential_provider_login_1 = __webpack_require__(25561);
 const fromLoginCredentials = (init) => (0, credential_provider_login_1.fromLoginCredentials)({
     ...init,
 });
 exports.fromLoginCredentials = fromLoginCredentials;
 
 
-/***/ }),
+/***/ },
 
-/***/ 68111:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 66580
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromNodeProviderChain = void 0;
-const credential_provider_node_1 = __webpack_require__(78153);
+const credential_provider_node_1 = __webpack_require__(95834);
 const fromNodeProviderChain = (init = {}) => (0, credential_provider_node_1.defaultProvider)({
     ...init,
 });
 exports.fromNodeProviderChain = fromNodeProviderChain;
 
 
-/***/ }),
+/***/ },
 
-/***/ 48404:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 18487
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromProcess = void 0;
-const credential_provider_process_1 = __webpack_require__(81970);
+const credential_provider_process_1 = __webpack_require__(90677);
 const fromProcess = (init) => (0, credential_provider_process_1.fromProcess)(init);
 exports.fromProcess = fromProcess;
 
 
-/***/ }),
+/***/ },
 
-/***/ 13054:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 48125
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromSSO = void 0;
-const credential_provider_sso_1 = __webpack_require__(14338);
+const credential_provider_sso_1 = __webpack_require__(4157);
 const fromSSO = (init = {}) => {
     return (0, credential_provider_sso_1.fromSSO)({ ...init });
 };
 exports.fromSSO = fromSSO;
 
 
-/***/ }),
+/***/ },
 
-/***/ 44051:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 39744
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -925,8 +925,8 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromTemporaryCredentials = void 0;
-const core_1 = __webpack_require__(38603);
-const property_provider_1 = __webpack_require__(32178);
+const core_1 = __webpack_require__(54046);
+const property_provider_1 = __webpack_require__(74409);
 const ASSUME_ROLE_DEFAULT_REGION = "us-east-1";
 const fromTemporaryCredentials = (options, credentialDefaultProvider, regionProvider) => {
     let stsClient;
@@ -945,7 +945,7 @@ const fromTemporaryCredentials = (options, credentialDefaultProvider, regionProv
             }
             params.TokenCode = await options.mfaCodeProvider(params?.SerialNumber);
         }
-        const { AssumeRoleCommand, STSClient } = await Promise.resolve().then(() => __importStar(__webpack_require__(63102)));
+        const { AssumeRoleCommand, STSClient } = await Promise.resolve().then(() => __importStar(__webpack_require__(15490)));
         if (!stsClient) {
             const defaultCredentialsOrError = typeof credentialDefaultProvider === "function" ? credentialDefaultProvider() : undefined;
             const credentialSources = [
@@ -1046,18 +1046,18 @@ const coalesce = (args) => {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 72366:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 60139
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromTemporaryCredentials = void 0;
-const config_resolver_1 = __webpack_require__(93649);
-const node_config_provider_1 = __webpack_require__(28787);
-const fromNodeProviderChain_1 = __webpack_require__(68111);
-const fromTemporaryCredentials_base_1 = __webpack_require__(44051);
+const config_resolver_1 = __webpack_require__(24438);
+const node_config_provider_1 = __webpack_require__(24828);
+const fromNodeProviderChain_1 = __webpack_require__(66580);
+const fromTemporaryCredentials_base_1 = __webpack_require__(39744);
 const fromTemporaryCredentials = (options) => {
     return (0, fromTemporaryCredentials_base_1.fromTemporaryCredentials)(options, fromNodeProviderChain_1.fromNodeProviderChain, async ({ profile = process.env.AWS_PROFILE }) => (0, node_config_provider_1.loadConfig)({
         environmentVariableSelector: (env) => env.AWS_REGION,
@@ -1070,86 +1070,86 @@ const fromTemporaryCredentials = (options) => {
 exports.fromTemporaryCredentials = fromTemporaryCredentials;
 
 
-/***/ }),
+/***/ },
 
-/***/ 60178:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 2249
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromTokenFile = void 0;
-const credential_provider_web_identity_1 = __webpack_require__(33348);
+const credential_provider_web_identity_1 = __webpack_require__(54491);
 const fromTokenFile = (init = {}) => (0, credential_provider_web_identity_1.fromTokenFile)({
     ...init,
 });
 exports.fromTokenFile = fromTokenFile;
 
 
-/***/ }),
+/***/ },
 
-/***/ 70682:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 3759
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromWebToken = void 0;
-const credential_provider_web_identity_1 = __webpack_require__(33348);
+const credential_provider_web_identity_1 = __webpack_require__(54491);
 const fromWebToken = (init) => (0, credential_provider_web_identity_1.fromWebToken)({
     ...init,
 });
 exports.fromWebToken = fromWebToken;
 
 
-/***/ }),
+/***/ },
 
-/***/ 96613:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 87350
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.fromHttp = void 0;
-const tslib_1 = __webpack_require__(51693);
-tslib_1.__exportStar(__webpack_require__(68139), exports);
-tslib_1.__exportStar(__webpack_require__(66800), exports);
-tslib_1.__exportStar(__webpack_require__(6554), exports);
-tslib_1.__exportStar(__webpack_require__(96211), exports);
-tslib_1.__exportStar(__webpack_require__(91126), exports);
-var credential_provider_http_1 = __webpack_require__(20606);
+const tslib_1 = __webpack_require__(70914);
+tslib_1.__exportStar(__webpack_require__(63128), exports);
+tslib_1.__exportStar(__webpack_require__(3115), exports);
+tslib_1.__exportStar(__webpack_require__(71205), exports);
+tslib_1.__exportStar(__webpack_require__(13120), exports);
+tslib_1.__exportStar(__webpack_require__(20521), exports);
+var credential_provider_http_1 = __webpack_require__(47173);
 Object.defineProperty(exports, "fromHttp", ({ enumerable: true, get: function () { return credential_provider_http_1.fromHttp; } }));
-tslib_1.__exportStar(__webpack_require__(6195), exports);
-tslib_1.__exportStar(__webpack_require__(2943), exports);
-tslib_1.__exportStar(__webpack_require__(82484), exports);
-tslib_1.__exportStar(__webpack_require__(68111), exports);
-tslib_1.__exportStar(__webpack_require__(48404), exports);
-tslib_1.__exportStar(__webpack_require__(13054), exports);
-tslib_1.__exportStar(__webpack_require__(72366), exports);
-tslib_1.__exportStar(__webpack_require__(60178), exports);
-tslib_1.__exportStar(__webpack_require__(70682), exports);
+tslib_1.__exportStar(__webpack_require__(98520), exports);
+tslib_1.__exportStar(__webpack_require__(3894), exports);
+tslib_1.__exportStar(__webpack_require__(89081), exports);
+tslib_1.__exportStar(__webpack_require__(66580), exports);
+tslib_1.__exportStar(__webpack_require__(18487), exports);
+tslib_1.__exportStar(__webpack_require__(48125), exports);
+tslib_1.__exportStar(__webpack_require__(60139), exports);
+tslib_1.__exportStar(__webpack_require__(2249), exports);
+tslib_1.__exportStar(__webpack_require__(3759), exports);
 
 
-/***/ }),
+/***/ },
 
-/***/ 63102:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 15490
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.STSClient = exports.AssumeRoleCommand = void 0;
-const sts_1 = __webpack_require__(89643);
+const sts_1 = __webpack_require__(15888);
 Object.defineProperty(exports, "AssumeRoleCommand", ({ enumerable: true, get: function () { return sts_1.AssumeRoleCommand; } }));
 Object.defineProperty(exports, "STSClient", ({ enumerable: true, get: function () { return sts_1.STSClient; } }));
 
 
-/***/ }),
+/***/ },
 
-/***/ 94758:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 20159
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.resolveHttpAuthSchemeConfig = exports.defaultCognitoIdentityHttpAuthSchemeProvider = exports.defaultCognitoIdentityHttpAuthSchemeParametersProvider = void 0;
-const httpAuthSchemes_1 = __webpack_require__(97452);
-const util_middleware_1 = __webpack_require__(26454);
+const httpAuthSchemes_1 = __webpack_require__(36019);
+const util_middleware_1 = __webpack_require__(24773);
 const defaultCognitoIdentityHttpAuthSchemeParametersProvider = async (config, context, input) => {
     return {
         operation: (0, util_middleware_1.getSmithyContext)(context).operation,
@@ -1207,15 +1207,15 @@ const resolveHttpAuthSchemeConfig = (config) => {
 exports.resolveHttpAuthSchemeConfig = resolveHttpAuthSchemeConfig;
 
 
-/***/ }),
+/***/ },
 
-/***/ 99037:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 41046
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.bdd = void 0;
-const util_endpoints_1 = __webpack_require__(43790);
+const util_endpoints_1 = __webpack_require__(24763);
 const m = "ref";
 const a = -1, b = true, c = "isSet", d = "PartitionResult", e = "booleanEquals", f = "getAttr", g = "stringEquals", h = { [m]: "Endpoint" }, i = { [m]: d }, j = { [m]: "Region" }, k = {}, l = [j];
 const _data = {
@@ -1314,17 +1314,17 @@ const nodes = new Int32Array([
 exports.bdd = util_endpoints_1.BinaryDecisionDiagram.from(nodes, root, _data.conditions, _data.results);
 
 
-/***/ }),
+/***/ },
 
-/***/ 58976:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 55497
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.defaultEndpointResolver = void 0;
-const util_endpoints_1 = __webpack_require__(5734);
-const util_endpoints_2 = __webpack_require__(43790);
-const bdd_1 = __webpack_require__(99037);
+const util_endpoints_1 = __webpack_require__(64211);
+const util_endpoints_2 = __webpack_require__(24763);
+const bdd_1 = __webpack_require__(41046);
 const cache = new util_endpoints_2.EndpointCache({
     size: 50,
     params: ["Endpoint", "Region", "UseDualStack", "UseFIPS"],
@@ -1339,31 +1339,31 @@ exports.defaultEndpointResolver = defaultEndpointResolver;
 util_endpoints_2.customEndpointFunctions.aws = util_endpoints_1.awsEndpointFunctions;
 
 
-/***/ }),
+/***/ },
 
-/***/ 40245:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 37548
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var middlewareHostHeader = __webpack_require__(24285);
-var middlewareLogger = __webpack_require__(36321);
-var middlewareRecursionDetection = __webpack_require__(89182);
-var middlewareUserAgent = __webpack_require__(16980);
-var configResolver = __webpack_require__(93649);
-var core = __webpack_require__(38603);
-var schema = __webpack_require__(61439);
-var middlewareContentLength = __webpack_require__(9250);
-var middlewareEndpoint = __webpack_require__(55376);
-var middlewareRetry = __webpack_require__(86019);
-var smithyClient = __webpack_require__(57212);
-var httpAuthSchemeProvider = __webpack_require__(94758);
-var runtimeConfig = __webpack_require__(94207);
-var regionConfigResolver = __webpack_require__(94508);
-var protocolHttp = __webpack_require__(97470);
-var schemas_0 = __webpack_require__(19125);
-var errors = __webpack_require__(43977);
-var CognitoIdentityServiceException = __webpack_require__(55317);
+var middlewareHostHeader = __webpack_require__(7066);
+var middlewareLogger = __webpack_require__(11682);
+var middlewareRecursionDetection = __webpack_require__(71897);
+var middlewareUserAgent = __webpack_require__(27875);
+var configResolver = __webpack_require__(24438);
+var core = __webpack_require__(54046);
+var schema = __webpack_require__(63198);
+var middlewareContentLength = __webpack_require__(25601);
+var middlewareEndpoint = __webpack_require__(12559);
+var middlewareRetry = __webpack_require__(73206);
+var smithyClient = __webpack_require__(27077);
+var httpAuthSchemeProvider = __webpack_require__(20159);
+var runtimeConfig = __webpack_require__(18718);
+var regionConfigResolver = __webpack_require__(98039);
+var protocolHttp = __webpack_require__(49141);
+var schemas_0 = __webpack_require__(68872);
+var errors = __webpack_require__(3468);
+var CognitoIdentityServiceException = __webpack_require__(91190);
 
 const resolveClientEndpointParameters = (options) => {
     return Object.assign(options, {
@@ -1520,15 +1520,15 @@ Object.keys(errors).forEach(function (k) {
 });
 
 
-/***/ }),
+/***/ },
 
-/***/ 55317:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 91190
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.CognitoIdentityServiceException = exports.__ServiceException = void 0;
-const smithy_client_1 = __webpack_require__(57212);
+const smithy_client_1 = __webpack_require__(27077);
 Object.defineProperty(exports, "__ServiceException", ({ enumerable: true, get: function () { return smithy_client_1.ServiceException; } }));
 class CognitoIdentityServiceException extends smithy_client_1.ServiceException {
     constructor(options) {
@@ -1539,15 +1539,15 @@ class CognitoIdentityServiceException extends smithy_client_1.ServiceException {
 exports.CognitoIdentityServiceException = CognitoIdentityServiceException;
 
 
-/***/ }),
+/***/ },
 
-/***/ 43977:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 3468
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.LimitExceededException = exports.TooManyRequestsException = exports.ResourceNotFoundException = exports.ResourceConflictException = exports.NotAuthorizedException = exports.InvalidParameterException = exports.InvalidIdentityPoolConfigurationException = exports.InternalErrorException = exports.ExternalServiceException = void 0;
-const CognitoIdentityServiceException_1 = __webpack_require__(55317);
+const CognitoIdentityServiceException_1 = __webpack_require__(91190);
 class ExternalServiceException extends CognitoIdentityServiceException_1.CognitoIdentityServiceException {
     name = "ExternalServiceException";
     $fault = "client";
@@ -1667,29 +1667,29 @@ class LimitExceededException extends CognitoIdentityServiceException_1.CognitoId
 exports.LimitExceededException = LimitExceededException;
 
 
-/***/ }),
+/***/ },
 
-/***/ 94207:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 18718
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.getRuntimeConfig = void 0;
-const tslib_1 = __webpack_require__(51693);
+const tslib_1 = __webpack_require__(70914);
 const package_json_1 = tslib_1.__importDefault(__webpack_require__(87166));
-const client_1 = __webpack_require__(12201);
-const httpAuthSchemes_1 = __webpack_require__(97452);
-const util_user_agent_node_1 = __webpack_require__(23576);
-const config_resolver_1 = __webpack_require__(93649);
-const hash_node_1 = __webpack_require__(81822);
-const middleware_retry_1 = __webpack_require__(86019);
-const node_config_provider_1 = __webpack_require__(28787);
-const node_http_handler_1 = __webpack_require__(65192);
-const smithy_client_1 = __webpack_require__(57212);
-const util_body_length_node_1 = __webpack_require__(74120);
-const util_defaults_mode_node_1 = __webpack_require__(63034);
-const util_retry_1 = __webpack_require__(49644);
-const runtimeConfig_shared_1 = __webpack_require__(87820);
+const client_1 = __webpack_require__(83584);
+const httpAuthSchemes_1 = __webpack_require__(36019);
+const util_user_agent_node_1 = __webpack_require__(61751);
+const config_resolver_1 = __webpack_require__(24438);
+const hash_node_1 = __webpack_require__(26309);
+const middleware_retry_1 = __webpack_require__(73206);
+const node_config_provider_1 = __webpack_require__(24828);
+const node_http_handler_1 = __webpack_require__(76597);
+const smithy_client_1 = __webpack_require__(27077);
+const util_body_length_node_1 = __webpack_require__(56565);
+const util_defaults_mode_node_1 = __webpack_require__(42361);
+const util_retry_1 = __webpack_require__(15505);
+const runtimeConfig_shared_1 = __webpack_require__(76471);
 const getRuntimeConfig = (config) => {
     (0, smithy_client_1.emitWarningIfUnsupportedVersion)(process.version);
     const defaultsMode = (0, util_defaults_mode_node_1.resolveDefaultsModeConfig)(config);
@@ -1728,24 +1728,24 @@ const getRuntimeConfig = (config) => {
 exports.getRuntimeConfig = getRuntimeConfig;
 
 
-/***/ }),
+/***/ },
 
-/***/ 87820:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 76471
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.getRuntimeConfig = void 0;
-const httpAuthSchemes_1 = __webpack_require__(97452);
-const protocols_1 = __webpack_require__(59487);
-const core_1 = __webpack_require__(38603);
-const smithy_client_1 = __webpack_require__(57212);
-const url_parser_1 = __webpack_require__(35388);
-const util_base64_1 = __webpack_require__(90318);
-const util_utf8_1 = __webpack_require__(33565);
-const httpAuthSchemeProvider_1 = __webpack_require__(94758);
-const endpointResolver_1 = __webpack_require__(58976);
-const schemas_0_1 = __webpack_require__(19125);
+const httpAuthSchemes_1 = __webpack_require__(36019);
+const protocols_1 = __webpack_require__(30536);
+const core_1 = __webpack_require__(54046);
+const smithy_client_1 = __webpack_require__(27077);
+const url_parser_1 = __webpack_require__(28847);
+const util_base64_1 = __webpack_require__(70067);
+const util_utf8_1 = __webpack_require__(88508);
+const httpAuthSchemeProvider_1 = __webpack_require__(20159);
+const endpointResolver_1 = __webpack_require__(55497);
+const schemas_0_1 = __webpack_require__(68872);
 const getRuntimeConfig = (config) => {
     return {
         apiVersion: "2014-06-30",
@@ -1785,10 +1785,10 @@ const getRuntimeConfig = (config) => {
 exports.getRuntimeConfig = getRuntimeConfig;
 
 
-/***/ }),
+/***/ },
 
-/***/ 19125:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 68872
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -1828,9 +1828,9 @@ const _m = "message";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.cognitoidentity";
 const _se = "server";
 const n0 = "com.amazonaws.cognitoidentity";
-const schema_1 = __webpack_require__(61439);
-const CognitoIdentityServiceException_1 = __webpack_require__(55317);
-const errors_1 = __webpack_require__(43977);
+const schema_1 = __webpack_require__(63198);
+const CognitoIdentityServiceException_1 = __webpack_require__(91190);
+const errors_1 = __webpack_require__(3468);
 const _s_registry = schema_1.TypeRegistry.for(_s);
 exports.CognitoIdentityServiceException$ = [-3, _s, "CognitoIdentityServiceException", 0, [], []];
 _s_registry.registerError(exports.CognitoIdentityServiceException$, CognitoIdentityServiceException_1.CognitoIdentityServiceException);
@@ -1902,19 +1902,19 @@ exports.GetCredentialsForIdentity$ = [
 exports.GetId$ = [9, n0, _GI, 0, () => exports.GetIdInput$, () => exports.GetIdResponse$];
 
 
-/***/ }),
+/***/ },
 
-/***/ 82048:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 13467
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
-var propertyProvider = __webpack_require__(32178);
+var propertyProvider = __webpack_require__(74409);
 var url = __webpack_require__(87016);
 var buffer = __webpack_require__(20181);
 var http = __webpack_require__(58611);
-var nodeConfigProvider = __webpack_require__(28787);
-var urlParser = __webpack_require__(35388);
+var nodeConfigProvider = __webpack_require__(24828);
+var urlParser = __webpack_require__(28847);
 
 function httpRequest(options) {
     return new Promise((resolve, reject) => {
@@ -2281,6 +2281,6 @@ exports.httpRequest = httpRequest;
 exports.providerConfigFromInit = providerConfigFromInit;
 
 
-/***/ })
+/***/ }
 
 };
